@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, Check, CheckCircle2, Mail, Star, Landmark, Droplet, Wind, Flame } from 'lucide-react';
+import { X, Check, CheckCircle2, Star, Landmark, Droplet, Wind, Flame } from 'lucide-react';
 
 const LEVELS = [
   {
@@ -88,7 +88,6 @@ function LevelIcon({ levelNum }) {
 }
 
 export default function YellowEnvelopeSection() {
-  const [sampleOpen, setSampleOpen] = useState(false);
   const [enrollLevel, setEnrollLevel] = useState(null);
   const [enrollSubmitted, setEnrollSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', address: '' });
@@ -118,10 +117,10 @@ export default function YellowEnvelopeSection() {
       <div className="pointer-events-none -top-12 -right-24 w-80 h-80 rounded-full bg-[#E6A832]/10 blur-3xl absolute" />
 
       {/* 1. TOP HEADER & VALUE PROPOSITION */}
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#181715]/10 reveal-on-scroll">
-        <div className="max-w-2xl">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#181715]/10 reveal-on-scroll">
+        <div>
           {/* Tactile Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#181715]/10 shadow-xs mb-6">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#181715]/10 shadow-xs mb-5">
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E6A832] opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E6A832]" />
@@ -138,65 +137,19 @@ export default function YellowEnvelopeSection() {
               Seminary.
             </span>
           </h2>
-
-          {/* High-Clarity Value Proposition */}
-          <p className="mt-4 text-base sm:text-lg text-[#57534E] leading-relaxed">
-            Tactile, self-paced mail-based spiritual training personally mailed by Telu'an.{' '}
-            <strong className="font-semibold text-[#181715]">
-              Month-to-month, pay-per-lesson with no commitment
-            </strong>
-            —move at your own pace.
-          </p>
         </div>
 
-        {/* Tactile Sample Preview Trigger Card (Conversion Booster) */}
-        <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => setSampleOpen(true)}
-            className="group relative inline-flex items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-[#FDF4E3] hover:bg-[#E6A832]/25 border border-[#E6A832]/40 text-[#181715] transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer"
-          >
-            <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#E6A832] text-[#181715] shadow-inner group-hover:scale-105 transition-transform">
-              <Mail className="w-5 h-5" />
-            </span>
-            <div className="text-left">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#B87E14] font-semibold">
-                Peek Inside
-              </div>
-              <div className="text-sm font-semibold text-[#181715] flex items-center gap-1.5">
-                <span>View Sample Postal Lesson</span>
-                <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
-              </div>
-            </div>
-          </button>
-          <span className="text-xs text-[#8A847C] font-medium pl-1">
-            See actual cotton paper &amp; syllabus inside
-          </span>
-        </div>
+        {/* Body Text Shifted to Right Side */}
+        <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-md lg:text-right">
+          Tactile, self-paced mail-based spiritual training personally mailed by Telu'an.{' '}
+          <strong className="font-semibold text-[#181715]">
+            Month-to-month, pay-per-lesson with no commitment
+          </strong>
+          —move at your own pace.
+        </p>
       </div>
 
-      {/* 2. GUIDED PATHWAY INDICATOR */}
-      <div className="mt-8 mb-6 flex flex-wrap items-center justify-between gap-4 reveal-on-scroll">
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#57534E]">
-          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#1B3B2B] text-white text-[11px] font-bold shrink-0">
-            1
-          </span>
-          <span>
-            Begin with <strong className="text-[#181715]">Level 1</strong> to establish foundations, then advance sequentially through all four elements.
-          </span>
-        </div>
-        <div className="hidden md:flex items-center gap-2 text-xs font-mono text-[#8A847C]">
-          <span>EARTH</span>
-          <span>→</span>
-          <span>WATER</span>
-          <span>→</span>
-          <span>WIND</span>
-          <span>→</span>
-          <span>FIRE</span>
-        </div>
-      </div>
-
-      {/* 3. 4-COLUMN CURRICULUM PROGRESSION GRID */}
+      {/* 2. 4-COLUMN CURRICULUM PROGRESSION GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
         {LEVELS.map((lvl, idx) => {
           const staggerClass = `stagger-${idx + 1}`;
@@ -378,93 +331,7 @@ export default function YellowEnvelopeSection() {
         </div>
       </div>
 
-      {/* MODAL 1: INTERACTIVE SAMPLE POSTAL LESSON PREVIEW */}
-      {sampleOpen && (
-        <div
-          onClick={() => setSampleOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#181715]/60 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl rounded-3xl bg-[#FBF9F5] border border-[#181715]/15 shadow-[0_25px_50px_-12px_rgba(184,126,20,0.25)] overflow-hidden animate-fadeIn"
-          >
-            {/* Top Yellow Envelope Flap Header */}
-            <div className="bg-[#F5C65D] px-6 py-5 border-b border-[#B87E14]/20 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="px-2.5 py-1 rounded-md bg-[#181715] text-[#E6A832] text-[11px] font-mono font-bold tracking-wider uppercase">
-                  POSTAL DISPATCH #01
-                </span>
-                <span className="text-sm font-semibold text-[#181715]">Inside the Yellow Envelope</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSampleOpen(false)}
-                className="w-8 h-8 rounded-full bg-[#181715]/10 hover:bg-[#181715]/20 flex items-center justify-center text-[#181715] transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Tactile Letter Sheet Content */}
-            <div className="p-6 sm:p-8 max-h-[80vh] overflow-y-auto space-y-6">
-              <div className="relative rounded-2xl bg-white p-6 sm:p-8 border border-[#181715]/10 shadow-xs">
-                {/* Decorative Postal Stamp */}
-                <div className="float-right ml-4 mb-2 px-3 py-2 postal-stamp border border-[#E6A832]/40 text-center">
-                  <div className="text-[9px] font-mono uppercase tracking-widest text-[#B87E14] font-bold">
-                    TELU'AN POST
-                  </div>
-                  <div className="font-instrument italic text-lg text-[#1B3B2B] leading-tight my-0.5">
-                    25¢ / L1
-                  </div>
-                  <div className="text-[8px] font-mono text-[#8A847C]">FIRST CLASS</div>
-                </div>
-
-                <div className="text-xs font-mono uppercase tracking-widest text-[#1B3B2B] font-semibold">
-                  LEVEL 1 • LESSON 01 EXCERPT
-                </div>
-                <h3 className="mt-2 font-instrument text-3xl text-[#181715]">
-                  On Returning to the Soil of the Body
-                </h3>
-                <p className="mt-4 text-[#57534E] leading-relaxed font-instrument text-lg">
-                  "Before the mind can hold the flame of contemplation, the nervous system must remember the quiet weight of earth. Place this letter beside your morning tea—leave your phone in another room for twenty minutes..."
-                </p>
-
-                <div className="mt-6 pt-5 border-t border-dashed border-[#181715]/15 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 rounded-xl bg-[#FBF9F5]">
-                    <div className="font-semibold text-[#181715]">1. 12-Page Monograph</div>
-                    <div className="text-[#57534E] mt-0.5">Printed on 120gsm warm cream cotton paper</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-[#FBF9F5]">
-                    <div className="font-semibold text-[#181715]">2. Somatic Field Card</div>
-                    <div className="text-[#57534E] mt-0.5">Pocket-sized daily practice &amp; breath prompt</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-[#FBF9F5]">
-                    <div className="font-semibold text-[#181715]">3. Return Postcard</div>
-                    <div className="text-[#57534E] mt-0.5">Optional handwritten reflection note to Telu'an</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <p className="text-xs text-[#57534E]">Ready to receive Lesson 1 in your mailbox?</p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSampleOpen(false);
-                    openEnrollModal(LEVELS[0]);
-                  }}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1B3B2B] hover:bg-[#28523D] text-white text-sm font-semibold transition-colors cursor-pointer"
-                >
-                  Start Level 1 ($25) →
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL 2: HIGH-CONVERSION ENROLLMENT MODAL */}
+      {/* HIGH-CONVERSION ENROLLMENT MODAL */}
       {enrollLevel && (
         <div
           onClick={closeEnrollModal}
