@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Check, CheckCircle2, Star, Landmark, Droplet, Wind, Flame } from 'lucide-react';
 
 const LEVELS = [
@@ -87,6 +88,8 @@ function LevelIcon({ levelNum }) {
 }
 
 export default function YellowEnvelopeSection() {
+  const [selectedLevel, setSelectedLevel] = useState(null);
+
   return (
     <div id="yellow-envelope" className="relative pt-4">
       {/* Subtle Decorative Background Watermark */}
@@ -179,15 +182,14 @@ export default function YellowEnvelopeSection() {
                 </div>
 
                 <div className="mt-7">
-                  <a
-                    href="https://foresttherapeutics.us/yellow-envelope-seminary"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLevel(selectedLevel === lvl.levelNum ? null : lvl.levelNum)}
                     className="group w-full py-3.5 px-5 rounded-2xl bg-[#1B3B2B] hover:bg-[#28523D] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
                   >
-                    <span>{lvl.cta}</span>
+                    <span>{selectedLevel === lvl.levelNum ? `Level ${lvl.levelNum} Selected ✓` : lvl.cta}</span>
                     <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-                  </a>
+                  </button>
                 </div>
               </article>
             );
@@ -254,17 +256,16 @@ export default function YellowEnvelopeSection() {
               </div>
 
               <div className="mt-7">
-                <a
-                  href="https://foresttherapeutics.us/yellow-envelope-seminary"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setSelectedLevel(selectedLevel === lvl.levelNum ? null : lvl.levelNum)}
                   className={`group w-full py-3.5 px-5 rounded-2xl bg-[#FBF9F5] border border-[#181715]/15 text-[#181715] font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
                     lvl.isFire
                       ? 'hover:bg-[#FDF4E3] hover:border-[#E6A832]/50'
                       : 'hover:bg-[#EBF0EC] hover:border-[#1B3B2B]/30'
                   }`}
                 >
-                  <span>{lvl.cta}</span>
+                  <span>{selectedLevel === lvl.levelNum ? `Level ${lvl.levelNum} Selected ✓` : lvl.cta}</span>
                   <span
                     className={`text-[#57534E] transition-transform duration-200 group-hover:translate-x-1 ${
                       lvl.isFire ? 'group-hover:text-[#B87E14]' : 'group-hover:text-[#1B3B2B]'
@@ -272,7 +273,7 @@ export default function YellowEnvelopeSection() {
                   >
                     →
                   </span>
-                </a>
+                </button>
               </div>
             </article>
           );

@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { 
   ArrowRight,
+  CheckCircle2,
   Sparkles
 } from 'lucide-react';
 import { OFFERINGS_DATA } from '../data/sanctuaryData';
@@ -9,9 +11,10 @@ export default function OfferingsSection({
   stripInspectorActive
 }) {
   const { livingEarthImmersion, soulMirrorSuite, upcomingGatherings } = OFFERINGS_DATA;
+  const [selectedId, setSelectedId] = useState(null);
 
-  const openBookingPage = (url) => {
-    window.open(url, '_blank', 'noopener,noreferrer');
+  const toggleSelect = (id) => {
+    setSelectedId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -47,7 +50,7 @@ export default function OfferingsSection({
             </div>
 
             <button
-              onClick={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
+              onClick={() => toggleSelect('living-earth')}
               className="px-6 py-3 rounded-full bg-white hover:bg-white/90 text-[#131914] font-medium text-xs sm:text-sm tracking-wide transition-all self-start md:self-auto shrink-0 shadow-sm hover-lift"
             >
               Book Session
@@ -58,94 +61,120 @@ export default function OfferingsSection({
           <div className="divide-y divide-white/10">
             {/* Row 1: Living Earth Immersion */}
             <div 
-              onClick={() => openBookingPage('https://foresttherapeutics.us/living-earth-immersion')}
-              className="py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll stagger-1"
+              onClick={() => toggleSelect('living-earth')}
+              className="py-6 sm:py-7 flex flex-col gap-3 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll stagger-1"
             >
-              <div className="md:w-1/3">
-                <div className="font-sans font-semibold text-lg sm:text-xl text-white group-hover:text-[#D6E3CE] transition-colors">
-                  {livingEarthImmersion.title}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="md:w-1/3">
+                  <div className="font-sans font-semibold text-lg sm:text-xl text-white group-hover:text-[#D6E3CE] transition-colors">
+                    {livingEarthImmersion.title}
+                  </div>
+                  <div className="text-xs text-white/60 font-mono mt-0.5">
+                    {livingEarthImmersion.duration} • Online Zoom or In-Person Woodland
+                  </div>
                 </div>
-                <div className="text-xs text-white/60 font-mono mt-0.5">
-                  {livingEarthImmersion.duration} • Online Zoom or In-Person Woodland
+
+                <div className="md:w-1/2 text-xs sm:text-sm text-white/70 line-clamp-2">
+                  {livingEarthImmersion.description}
+                </div>
+
+                <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+                  <span className="font-sans font-semibold text-lg sm:text-xl text-white">
+                    {livingEarthImmersion.price}
+                  </span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 group-hover:bg-[#D6E3CE] text-white group-hover:text-[#131914] text-xs font-medium transition-all flex items-center gap-1.5">
+                    <span>{selectedId === 'living-earth' ? 'Selected ✓' : 'Book Session'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </div>
-
-              <div className="md:w-1/2 text-xs sm:text-sm text-white/70 line-clamp-2">
-                {livingEarthImmersion.description}
-              </div>
-
-              <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
-                <span className="font-sans font-semibold text-lg sm:text-xl text-white">
-                  {livingEarthImmersion.price}
-                </span>
-                <span className="px-3.5 py-1.5 rounded-full bg-white/10 group-hover:bg-[#D6E3CE] text-white group-hover:text-[#131914] text-xs font-medium transition-all flex items-center gap-1.5">
-                  <span>Book Session</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
+              {selectedId === 'living-earth' && (
+                <div className="p-3.5 rounded-xl bg-white/10 border border-[#D6E3CE]/30 text-xs text-[#D6E3CE] flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Ready for Wix Bookings • Includes automated welcome &amp; first-session preparation package.</span>
+                </div>
+              )}
             </div>
 
             {/* Rows for SoulMirror Suite */}
             {soulMirrorSuite.map((session, sIdx) => {
               const staggerRow = sIdx === 0 ? 'stagger-2' : 'stagger-3';
+              const isSelected = selectedId === session.id;
               return (
                 <div
                   key={session.id}
-                  onClick={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
-                  className={`py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll ${staggerRow}`}
+                  onClick={() => toggleSelect(session.id)}
+                  className={`py-6 sm:py-7 flex flex-col gap-3 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll ${staggerRow}`}
                 >
-                  <div className="md:w-1/3">
-                    <div className="font-sans font-semibold text-lg sm:text-xl text-white group-hover:text-[#D6E3CE] transition-colors">
-                      {session.title}
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="md:w-1/3">
+                      <div className="font-sans font-semibold text-lg sm:text-xl text-white group-hover:text-[#D6E3CE] transition-colors">
+                        {session.title}
+                      </div>
+                      <div className="text-xs text-white/60 font-mono mt-0.5">
+                        {session.duration} • {session.format}
+                      </div>
                     </div>
-                    <div className="text-xs text-white/60 font-mono mt-0.5">
-                      {session.duration} • {session.format}
+
+                    <div className="md:w-1/2 text-xs sm:text-sm text-white/70 line-clamp-2">
+                      {session.description}
+                    </div>
+
+                    <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+                      <span className="font-sans font-semibold text-lg sm:text-xl text-white">
+                        {session.price}
+                      </span>
+                      <span className="px-3.5 py-1.5 rounded-full bg-white/10 group-hover:bg-[#D6E3CE] text-white group-hover:text-[#131914] text-xs font-medium transition-all flex items-center gap-1.5">
+                        <span>{isSelected ? 'Selected ✓' : 'Book Session'}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
                   </div>
-
-                  <div className="md:w-1/2 text-xs sm:text-sm text-white/70 line-clamp-2">
-                    {session.description}
-                  </div>
-
-                  <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
-                    <span className="font-sans font-semibold text-lg sm:text-xl text-white">
-                      {session.price}
-                    </span>
-                    <span className="px-3.5 py-1.5 rounded-full bg-white/10 group-hover:bg-[#D6E3CE] text-white group-hover:text-[#131914] text-xs font-medium transition-all flex items-center gap-1.5">
-                      <span>Book Session</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
+                  {isSelected && (
+                    <div className="p-3.5 rounded-xl bg-white/10 border border-[#D6E3CE]/30 text-xs text-[#D6E3CE] flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      <span>Ready for Wix Bookings • Includes Zoom/In-Person selection, digital agreement &amp; first-session prep package.</span>
+                    </div>
+                  )}
                 </div>
               );
             })}
 
             {/* Row 5: Upcoming Public Gatherings */}
             <div 
-              onClick={() => openBookingPage('https://foresttherapeutics.us/')}
-              className="py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll stagger-4"
+              onClick={() => toggleSelect('gathering')}
+              className="py-6 sm:py-7 flex flex-col gap-3 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll stagger-4"
             >
-              <div className="md:w-1/3">
-                <div className="font-sans font-semibold text-lg sm:text-xl text-white group-hover:text-[#D6E3CE] transition-colors">
-                  {upcomingGatherings[0].title}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="md:w-1/3">
+                  <div className="font-sans font-semibold text-lg sm:text-xl text-white group-hover:text-[#D6E3CE] transition-colors">
+                    {upcomingGatherings[0].title}
+                  </div>
+                  <div className="text-xs text-[#D6E3CE] font-mono mt-0.5">
+                    {upcomingGatherings[0].date}
+                  </div>
                 </div>
-                <div className="text-xs text-[#D6E3CE] font-mono mt-0.5">
-                  {upcomingGatherings[0].date}
-                </div>
-              </div>
 
-              <div className="md:w-1/2 text-xs sm:text-sm text-white/70 line-clamp-2">
-                {upcomingGatherings[0].description}
-              </div>
+                <div className="md:w-1/2 text-xs sm:text-sm text-white/70 line-clamp-2">
+                  {upcomingGatherings[0].description}
+                </div>
 
-              <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
-                <span className="font-sans font-semibold text-sm text-white/80">
-                  {upcomingGatherings[0].pricing}
-                </span>
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-[#D6E3CE] group-hover:text-[#131914] transition-all">
-                  <ArrowRight className="w-4 h-4" />
+                <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+                  <span className="font-sans font-semibold text-sm text-white/80">
+                    {upcomingGatherings[0].pricing}
+                  </span>
+                  <span className="px-3.5 py-1.5 rounded-full bg-white/10 group-hover:bg-[#D6E3CE] text-white group-hover:text-[#131914] text-xs font-medium transition-all flex items-center gap-1.5">
+                    <span>{selectedId === 'gathering' ? 'Reserved ✓' : 'Book Session'}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
                 </div>
               </div>
+              {selectedId === 'gathering' && (
+                <div className="p-3.5 rounded-xl bg-white/10 border border-[#D6E3CE]/30 text-xs text-[#D6E3CE] flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Ready for Wix Events • Zoom circle link &amp; gathering reminder will be delivered automatically.</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
