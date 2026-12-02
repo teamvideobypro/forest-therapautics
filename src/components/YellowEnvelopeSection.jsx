@@ -90,7 +90,7 @@ function LevelIcon({ levelNum }) {
 export default function YellowEnvelopeSection() {
   const [enrollLevel, setEnrollLevel] = useState(null);
   const [enrollSubmitted, setEnrollSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', address: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', address: '', agreed: false });
 
   const openEnrollModal = (level) => {
     setEnrollLevel(level);
@@ -107,7 +107,7 @@ export default function YellowEnvelopeSection() {
     setEnrollSubmitted(true);
     setTimeout(() => {
       closeEnrollModal();
-      setFormData({ name: '', email: '', address: '' });
+      setFormData({ name: '', email: '', address: '', agreed: false });
     }, 2400);
   };
 
@@ -416,6 +416,19 @@ export default function YellowEnvelopeSection() {
                     className="w-full px-4 py-2.5 rounded-xl bg-[#FBF9F5] border border-[#181715]/15 text-sm focus:outline-hidden focus:border-[#1B3B2B]"
                   />
                 </div>
+
+                <label className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FBF9F5] border border-[#181715]/15 text-xs text-[#181715] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={formData.agreed}
+                    onChange={(e) => setFormData({ ...formData, agreed: e.target.checked })}
+                    className="mt-0.5 accent-[#1B3B2B] w-4 h-4 shrink-0"
+                  />
+                  <span className="leading-relaxed">
+                    <strong>I have read and agree</strong> to the Student Agreement &amp; Month-to-Month Pay-Per-Lesson Terms (no commitment, pause or cancel anytime).
+                  </span>
+                </label>
 
                 <button
                   type="submit"

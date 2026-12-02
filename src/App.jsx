@@ -40,7 +40,15 @@ export default function App() {
   const [activeArticle, setActiveArticle] = useState(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [activeVideoModal, setActiveVideoModal] = useState(null);
+  const [videoIframeLoaded, setVideoIframeLoaded] = useState(false);
   const [activeCourseModal, setActiveCourseModal] = useState(null);
+  const [selectedOffering, setSelectedOffering] = useState(null);
+  const [legalModal, setLegalModal] = useState(null);
+
+  const openBookingModal = (offering = null) => {
+    setSelectedOffering(offering);
+    setIsSoulCallOpen(true);
+  };
 
   const navigateToSection = (sectionId) => {
     if (currentView !== 'homepage') {
@@ -59,7 +67,7 @@ export default function App() {
     <div className="min-h-screen bg-[#F6F1E7] text-[#3B2E26] selection:bg-[#C99738]/30 selection:text-[#1F362C]">
       {/* Global Sanctuary Header */}
       <SanctuaryHeader
-        onOpenSoulCall={() => setIsSoulCallOpen(true)}
+        onOpenSoulCall={() => openBookingModal(null)}
         onOpenSearch={() => setIsSearchOpen(true)}
         onNavigateSection={navigateToSection}
       />
@@ -70,7 +78,7 @@ export default function App() {
           {/* Section 1: Grounding Sanctuary Hero */}
           <HeroSection
             onExploreSchools={() => navigateToSection('schools')}
-            onBookGuidance={() => setIsSoulCallOpen(true)}
+            onBookGuidance={() => openBookingModal(null)}
             stripInspectorActive={stripInspectorActive}
           />
 
@@ -97,17 +105,20 @@ export default function App() {
 
           {/* Section 5: 1:1 Offerings, Bookings & Public Gatherings */}
           <OfferingsSection
-            onBookImmersion={() => setIsSoulCallOpen(true)}
-            onBookSoulMirror={() => setIsSoulCallOpen(true)}
-            onOpenSoulCall={() => setIsSoulCallOpen(true)}
-            onReserveGathering={() => setIsSoulCallOpen(true)}
+            onBookImmersion={(immersion) => openBookingModal(immersion)}
+            onBookSoulMirror={(session) => openBookingModal(session)}
+            onOpenSoulCall={() => openBookingModal(null)}
+            onReserveGathering={(gathering) => openBookingModal(gathering)}
             stripInspectorActive={stripInspectorActive}
           />
 
           {/* Section 6: Media Center & Broadcast TV */}
           <MediaCenterSection
             onOpenArticle={(art) => setActiveArticle(art)}
-            onPlayEpisode={(ep) => setActiveVideoModal(ep)}
+            onPlayEpisode={(ep) => {
+              setVideoIframeLoaded(false);
+              setActiveVideoModal(ep);
+            }}
             stripInspectorActive={stripInspectorActive}
           />
 
@@ -126,8 +137,9 @@ export default function App() {
           {/* Section 10: Lead Magnet Email Course & Global Footer */}
           <LeadMagnetFooter
             onNavigateSection={navigateToSection}
-            onOpenSoulCall={() => setIsSoulCallOpen(true)}
+            onOpenSoulCall={() => openBookingModal(null)}
             onOpenScholarship={() => setIsScholarshipOpen(true)}
+            onOpenLegal={(type) => setLegalModal(type)}
             stripInspectorActive={stripInspectorActive}
           />
         </main>
@@ -141,8 +153,9 @@ export default function App() {
           />
           <LeadMagnetFooter
             onNavigateSection={navigateToSection}
-            onOpenSoulCall={() => setIsSoulCallOpen(true)}
+            onOpenSoulCall={() => openBookingModal(null)}
             onOpenScholarship={() => setIsScholarshipOpen(true)}
+            onOpenLegal={(type) => setLegalModal(type)}
             stripInspectorActive={false}
           />
         </main>
@@ -164,7 +177,11 @@ export default function App() {
       {/* All Drawers & Modals */}
       <SoulCallModal
         isOpen={isSoulCallOpen}
-        onClose={() => setIsSoulCallOpen(false)}
+        offering={selectedOffering}
+        onClose={() => {
+          setIsSoulCallOpen(false);
+          setSelectedOffering(null);
+        }}
       />
 
       <SanctuaryGuideDrawer
@@ -231,22 +248,39 @@ export default function App() {
             </div>
 
             <div className="relative rounded-2xl overflow-hidden aspect-video bg-black flex items-center justify-center shadow-lg border border-white/10">
-              <img
-                src={activeVideoModal.thumbnail}
-                alt={activeVideoModal.title}
-                className="w-full h-full object-cover opacity-60"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-3">
-                <div className="w-16 h-16 rounded-full bg-white text-[#131914] flex items-center justify-center shadow-xl">
-                  <Play className="w-7 h-7 fill-current translate-x-0.5" />
-                </div>
-                <div className="text-sm font-semibold max-w-md text-white">
-                  Simulated Video Transmission Stream • Host: Telu'an Veyar
-                </div>
-                <p className="text-xs text-white/70 max-w-sm">
-                  Full 48-minute broadcast available on Roku Channel 436, Fire TV, and YouTube.
-                </p>
-              </div>
+              {videoIframeLoaded ? (
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube-nocookie.com/embed/videoseries?list=UUForestTherapeutics&autoplay=1&rel=0"
+                  title={activeVideoModal.title}
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <>
+                  <img
+                    src={activeVideoModal.thumbnail}
+                    alt={activeVideoModal.title}
+                    className="w-full h-full object-cover opacity-60"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setVideoIframeLoaded(true)}
+                    className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 space-y-3 cursor-pointer group"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-white text-[#131914] flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <Play className="w-7 h-7 fill-current translate-x-0.5" />
+                    </div>
+                    <div className="text-sm font-semibold max-w-md text-white">
+                      Click to Load YouTube Teaching • Host: Telu'an Veyar
+                    </div>
+                    <p className="text-xs text-white/70 max-w-sm">
+                      Lightweight YouTube facade keeps the site fast. Full broadcast also on Roku &amp; Fire TV Channel 436.
+                    </p>
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -321,7 +355,7 @@ export default function App() {
                 <button
                   onClick={() => {
                     setActiveCourseModal(null);
-                    setIsSoulCallOpen(true);
+                    openBookingModal(null);
                   }}
                   className="px-6 py-3 rounded-full bg-[#131914] hover:bg-[#253026] text-white text-xs font-medium uppercase tracking-wider transition-colors shadow-xs"
                 >
@@ -337,6 +371,61 @@ export default function App() {
                 <span>•</span>
                 <span>Instant Digital Access</span>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Legal & Student Agreements Modal */}
+      {legalModal && (
+        <div
+          onClick={() => setLegalModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-xl rounded-3xl bg-white border border-[#E8E5DD] p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4"
+          >
+            <button
+              onClick={() => setLegalModal(null)}
+              aria-label="Close legal modal"
+              className="absolute top-4 right-4 p-2 text-[#131914] bg-[#F7F5F0] hover:bg-[#E8E5DD] rounded-full transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D6E3CE] text-[#131914] text-[10px] font-mono font-bold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Forest Therapeutics LLC • Governance</span>
+            </div>
+
+            <h3 className="font-sans text-2xl font-bold text-[#131914]">
+              {legalModal === 'privacy'
+                ? 'Privacy Policy'
+                : legalModal === 'agreements'
+                ? 'Student Agreements & Non-Clinical Release'
+                : 'Terms of Sanctuary & Cancellation'}
+            </h3>
+
+            <div className="space-y-3 text-xs sm:text-sm text-[#656C64] leading-relaxed">
+              {legalModal === 'privacy' && (
+                <>
+                  <p>Forest Therapeutics LLC honors your digital sovereignty. We collect only the contact details you voluntarily provide for session bookings, Yellow Envelope postal dispatches, or newsletter transmissions.</p>
+                  <p>We never sell, rent, or share your personal information or spiritual reflections with third-party advertisers.</p>
+                </>
+              )}
+              {legalModal === 'agreements' && (
+                <>
+                  <p>All enrollments and 1:1 bookings (SoulMirror Guidance, Living Earth Immersion, The School of Light, and Yellow Envelope Seminary) require digital acknowledgment ("I have read and agree") prior to participation.</p>
+                  <p>Our offerings are educational, spiritual, and contemplative in nature—they are non-clinical and do not replace licensed medical or psychological care.</p>
+                </>
+              )}
+              {legalModal === 'terms' && (
+                <>
+                  <p><strong>Month-to-Month Sovereignty:</strong> The School of Light subscriptions and Yellow Envelope Seminary pay-per-lesson dispatches carry zero long-term contracts and may be paused or canceled anytime.</p>
+                  <p>Automated welcome packages and first-session preparation guides are delivered immediately upon booking or enrollment.</p>
+                </>
+              )}
             </div>
           </div>
         </div>

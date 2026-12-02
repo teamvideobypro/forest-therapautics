@@ -156,7 +156,7 @@ export const SCHOOLS_DATA = {
     pathCertifications: [
       { level: "Level 1", name: "Grounding Earth Steward", focus: "Somatic presence, forest communion, nervous system regulation" },
       { level: "Level 2", name: "Heart Coherence Guide", focus: "The Noetic Mirror, emotional witnessing, interpersonal alignment" },
-      { level: "Level 3", name: "Elemental Sanctuary Keeper", focus: "Ceremonial space holding, seasonal rituals, apothecary foundations" },
+      { level: "Level 3", name: "Elemental Sanctuary Keeper", focus: "Ceremonial space holding, seasonal rituals, elemental foundations" },
       { level: "Level 4", name: "Eco-Christed Minister", focus: "Sacred pastoral counsel, communal alignment rites, sovereign stewardship" }
     ]
   },
@@ -324,117 +324,6 @@ export const OFFERINGS_DATA = {
   ]
 };
 
-export const APOTHECARY_PRODUCTS = [
-  // Handmade by Telu'an Veyar (Spotlight)
-  {
-    id: "hand-oil-1",
-    title: "Forest Coherence Anointing Oil",
-    category: "handmade",
-    tag: "Small-Batch Handcrafted",
-    maker: "Handmade by Telu'an Veyar",
-    price: 48,
-    size: "30ml Violet Miron Glass Dropper",
-    rating: "5.0 (48 reviews)",
-    image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80",
-    description: "Infused with wild-harvested Ohio cedarwood needles, spikenard, frankincense carterii, labdanum amber resin, and sacred white pine sap. Aged through one full moon cycle.",
-    ingredients: "Organic Golden Jojoba, Pinus Strobus Sap, Cedrus Deodara, Boswellia Carterii, Nardostachys Jatamansi."
-  },
-  {
-    id: "hand-resin-2",
-    title: "Sanctuary Smudge & Cedar Resin Blend",
-    category: "handmade",
-    tag: "Ceremonial Blend",
-    maker: "Handmade by Telu'an Veyar",
-    price: 36,
-    size: "60g Sealed Kraft Tin with Woodcut Stamp",
-    rating: "5.0 (34 reviews)",
-    image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80",
-    description: "A rich, slow-burning ceremonial loose incense crafted from wild copal, piñon pine tears, balsam fir needles, and dried organic sweetgrass. Consecrated on the altar of the Two Ascensions.",
-    ingredients: "Piñon Pine Resin, Mexican Golden Copal, Abies Balsamea, Hierochloe Odorata, Ground Juniper."
-  },
-  {
-    id: "hand-talisman-3",
-    title: "Hand-Carved Olive Wood Coherence Talisman",
-    category: "handmade",
-    tag: "Consecrated Amulet",
-    maker: "Handmade by Telu'an Veyar",
-    price: 72,
-    size: "Hand-carved ~4cm, Raw Hemp Cord",
-    rating: "4.9 (19 reviews)",
-    image: "https://images.unsplash.com/photo-1535295972055-1c762f4483e5?auto=format&fit=crop&w=600&q=80",
-    description: "Individually hand-carved from sustainably pruned ancient olive wood, inscribed with the Eco-Christed Vessel geometry, anointed with coherence oil, and bound on natural hemp cord.",
-    ingredients: "Ancient Olive Wood, Organic Cold-Pressed Jojoba, Sacred Resin Polish, Raw Hemp Cord."
-  },
-  // Apothecary & Ritual Tools (AzureGreen Partners)
-  {
-    id: "tool-censer-1",
-    title: "Solid Brass Ceremonial Incense Censer",
-    category: "azuregreen",
-    tag: "Ritual Brassware",
-    maker: "Curated Sanctuary Tool",
-    price: 42,
-    size: "5.5\" Height with Hardwood Handle",
-    rating: "4.9 (52 reviews)",
-    image: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=600&q=80",
-    description: "Heavy solid brass burner with pierced lattice lid and turned dark hardwood handle. Ideal for charcoal disks, botanical smudges, and temple resins.",
-    ingredients: "Solid Polished Brass, Turned Sheesham Wood Handle, Removable Charcoal Screen."
-  },
-  {
-    id: "herb-bundle-2",
-    title: "Wildcrafted Mountain Herb Bundle",
-    category: "azuregreen",
-    tag: "Herbal Ally",
-    maker: "AzureGreen Sanctuary Supply",
-    price: 22,
-    size: "3 Hand-Tied Bundles (Mugwort, Yarrow, Lavender)",
-    rating: "4.8 (41 reviews)",
-    image: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80",
-    description: "Ethically harvested high-altitude herbs hand-tied with raw cotton thread for clearing, sleep contemplation, and threshold protection.",
-    ingredients: "Artemisia Vulgaris, Achillea Millefolium, Lavandula Angustifolia."
-  },
-  // Digital Courses & PDFs
-  {
-    id: "digital-noetic",
-    title: "The Noetic Mirror: AI as Sacred Tool (Digital)",
-    category: "digital",
-    tag: "Digital Course & Grimoire",
-    maker: "School of Light Publishing",
-    price: 22,
-    size: "Instant Access (Video + PDF)",
-    rating: "5.0 (88 reviews)",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-    description: "The complete mini-course on the Golden Thread Principle. 3 HD video transmissions, prompt grimoire PDF, and audio meditation.",
-    ingredients: "Digital Video Files (1080p), Printable Grimoire PDF (44 pages), Lossless Audio."
-  },
-  {
-    id: "digital-fool",
-    title: "Thirteen Moons: The Fool's Grimoire (Digital)",
-    category: "digital",
-    tag: "Free Sanctuary Gift",
-    maker: "Yellow Envelope Seminary",
-    price: 0,
-    size: "Instant Download (PDF & Audio)",
-    rating: "5.0 (142 reviews)",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
-    description: "A 32-page high-resolution grimoire exploring the zero-point of The Fool, accompanied by a 20-minute audio contemplation by Telu'an Veyar.",
-    ingredients: "Digital Download (PDF + 320kbps MP3 Audio File)."
-  },
-  // Books & Guides
-  {
-    id: "book-grimoire-1",
-    title: "The Two Ascensions: Foundational Grimoire",
-    category: "books",
-    tag: "Hardcover First Edition",
-    maker: "Forest Therapeutics Press",
-    price: 54,
-    size: "Hardcover, 280 Pages, Gilded Edge",
-    rating: "5.0 (64 reviews)",
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80",
-    description: "The complete written doctrine of Eco-Christed Living. Linen clothbound, foil-stamped cover with archival woodcut illustrations and ribbon marker.",
-    ingredients: "Archival Acid-Free Paper, Linen Bound, Gold Foil Embellished, Printed in USA."
-  }
-];
-
 export const MEDIA_DATA = {
   broadcastCard: {
     showTitle: "A Circle of Light: Voices of the New Earth",
@@ -538,12 +427,11 @@ export const SITE_ARCHITECTURE_BLUEPRINT = {
       type: "Primary Public Hub",
       color: "#1F362C",
       border: "#C99738",
-      connections: ["SkillSpring", "WithMe", "Stripe", "Zoom", "YouTube", "AzureGreen"],
+      connections: ["SkillSpring", "WithMe", "Stripe", "Zoom", "YouTube"],
       responsibilities: [
-        "Public Homepage (10 strip-by-strip horizontal bands)",
+        "Public Homepage (Self-serve strip-by-strip horizontal bands)",
         "Wix Bookings (SoulMirror 1:1 & Woodland Immersion)",
         "Wix Events (Public moon circles & calendar sync)",
-        "Wix Stores (Handmade apothecary & AzureGreen drop-ship)",
         "Media Center & Knowledge Archive",
         "Lead Magnet Automation (Free 3-lesson email course)",
         "Global SEO / AEO Schema Markup (JSON-LD)"
@@ -586,12 +474,12 @@ export const SITE_ARCHITECTURE_BLUEPRINT = {
       type: "Central Payment Gateway",
       color: "#635BFF",
       border: "#A29BFE",
-      connections: ["Wix Stores", "Wix Bookings", "Yellow Envelope Subscriptions"],
+      connections: ["Wix Bookings", "Yellow Envelope Subscriptions"],
       responsibilities: [
-        "Single clean checkout for all physical products",
+        "Clean checkout for 1:1 SoulMirror & Immersion bookings",
         "Automated monthly pay-per-lesson billing for Yellow Envelope",
         "Card, Apple Pay & Google Pay support",
-        "Strict ban on PayPal clutter & badges"
+        "Zero third-party checkout clutter"
       ],
       clientOwnership: "100% owned by Forest Therapeutics LLC Stripe account."
     }
@@ -608,11 +496,10 @@ export const SITE_ARCHITECTURE_BLUEPRINT = {
         "Strip 3: Three Houses Architecture (Wix, SkillSpring, WithMe Doorways)",
         "Strip 4: Schools Flagship Showcase (School of Light + Yellow Envelope)",
         "Strip 5: 1:1 Offerings & Bookings (Immersion + SoulMirror Suite)",
-        "Strip 6: Sanctuary Shop & Apothecary (Handmade Spotlight + Curated Grid)",
-        "Strip 7: Media Center & Broadcast TV (Roku/Fire TV Ch 436 + Substack)",
-        "Strip 8: Meet Telu'an Veyar & The Living Root Scholarship Fund",
-        "Strip 9: AI Knowledge Catalog & Transparent FAQ Accordion",
-        "Strip 10: Lead Magnet Email Course ('What Is Eco-Christed Living') & Footer"
+        "Strip 6: Media Center & Broadcast TV (Roku/Fire TV Ch 436 + Substack)",
+        "Strip 7: Meet Telu'an Veyar & The Living Root Scholarship Fund",
+        "Strip 8: AI Knowledge Catalog & Transparent FAQ Accordion",
+        "Strip 9: Lead Magnet Email Course ('What Is Eco-Christed Living') & Footer"
       ]
     },
     {
@@ -644,25 +531,12 @@ export const SITE_ARCHITECTURE_BLUEPRINT = {
       ]
     },
     {
-      pathway: "4. Apothecary & Shop",
-      route: "/apothecary",
-      status: "Wix Stores on Stripe",
-      seo: "Handcrafted Anointing Oils, Ceremonial Resin, Spiritual Herbalism",
-      sections: [
-        "Feature Spotlight: Handmade by Telu'an Veyar (Small-Batch Oils & Blends)",
-        "Curated Apothecary & Ritual Tools (AzureGreen drop-ship catalog)",
-        "Digital Courses, PDF Grimoires & Meditations",
-        "Books & Clothbound Guides (The Two Ascensions First Edition)",
-        "Cart & Stripe Checkout Drawer with automated shipping rates"
-      ]
-    },
-    {
-      pathway: "5. Media Center",
+      pathway: "4. Events & Media Center",
       route: "/media",
-      status: "Wix Blog + Video Hosting",
+      status: "Wix Events + Blog + YouTube Facade",
       seo: "A Circle of Light Podcast, Roku TV Channel 436, Eco-Christed Blog",
       sections: [
-        "A Circle of Light TV Series (Roku & Fire TV Ch 436 guide)",
+        "A Circle of Light Podcast & TV Series (Roku & Fire TV Ch 436)",
         "YouTube Video Broadcast Library",
         "Substack Newsletter Transmissions ($0 / $7 supported circle)",
         "Searchable & Filterable Sanctuary Knowledge Articles",
@@ -753,15 +627,14 @@ export const SITE_ARCHITECTURE_BLUEPRINT = {
       ]
     },
     {
-      phase: "Phase 3: Wix Bookings, Stripe Stores & Apothecary Dropship",
+      phase: "Phase 3: Wix Bookings, Events & Automations",
       duration: "Weeks 5–6",
       investment: "$750",
       deliverables: [
         "Wix Bookings configuration for Living Earth Immersion ($1,111) & SoulMirror Suite",
         "Automated Zoom link generation & calendar sync",
-        "Signed client legal agreement intake automation",
-        "Wix Stores Stripe-only setup (Handmade products + AzureGreen drop-ship CSV setup)",
-        "Cart slide-over, automated shipping rates, tax configuration"
+        "Signed client legal agreement intake automation & first-session preparation packages",
+        "Wix Events setup for public moon circles & gatherings"
       ]
     },
     {

@@ -22,6 +22,7 @@ export default function MembershipModal({
 
   const [selectedIdx, setSelectedIdx] = useState(getInitialIndex());
   const [enrolled, setEnrolled] = useState(false);
+  const [agreed, setAgreed] = useState(false);
 
   if (!isOpen) return null;
 
@@ -186,9 +187,26 @@ export default function MembershipModal({
 
               {/* Action Buttons */}
               <div className="pt-2 space-y-3">
+                <label className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F7F5F0] border border-[#E8E5DD] text-xs text-[#131914] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-0.5 accent-[#131914] w-4 h-4 shrink-0"
+                  />
+                  <span className="leading-relaxed">
+                    <strong>I have read and agree</strong> to the Student Agreement &amp; Month-to-Month Subscription Terms (no commitment, cancel anytime).
+                  </span>
+                </label>
+
                 <button
                   onClick={handleEnroll}
-                  className="w-full py-4 rounded-full bg-[#131914] hover:bg-[#253026] text-white font-medium text-xs tracking-wider uppercase transition-colors shadow-sm"
+                  disabled={!agreed}
+                  className={`w-full py-4 rounded-full font-medium text-xs tracking-wider uppercase transition-colors shadow-sm ${
+                    agreed
+                      ? 'bg-[#131914] hover:bg-[#253026] text-white cursor-pointer'
+                      : 'bg-[#E8E5DD] text-[#656C64] cursor-not-allowed'
+                  }`}
                 >
                   {currentTier.price === '$0' ? 'Begin Free with First Light' : `Enroll in ${currentTier.name} (${currentTier.price}/mo)`}
                 </button>

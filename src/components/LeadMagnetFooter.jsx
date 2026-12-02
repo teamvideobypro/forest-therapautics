@@ -9,6 +9,7 @@ export default function LeadMagnetFooter({
   onNavigateSection,
   onOpenSoulCall,
   onOpenScholarship,
+  onOpenLegal,
   stripInspectorActive
 }) {
   const [email, setEmail] = useState('');
@@ -235,11 +236,11 @@ export default function LeadMagnetFooter({
           </div>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4">
-            <span className="hover:text-white cursor-pointer">Terms</span>
+            <button type="button" onClick={() => onOpenLegal && onOpenLegal('terms')} className="hover:text-white transition-colors cursor-pointer">Terms</button>
             <span>•</span>
-            <span className="hover:text-white cursor-pointer">Privacy</span>
+            <button type="button" onClick={() => onOpenLegal && onOpenLegal('privacy')} className="hover:text-white transition-colors cursor-pointer">Privacy</button>
             <span>•</span>
-            <span className="hover:text-white cursor-pointer">Student Agreements</span>
+            <button type="button" onClick={() => onOpenLegal && onOpenLegal('agreements')} className="hover:text-white transition-colors cursor-pointer">Student Agreements</button>
             <span>•</span>
             <span className="text-[#D6E3CE] flex items-center gap-1 whitespace-nowrap">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
