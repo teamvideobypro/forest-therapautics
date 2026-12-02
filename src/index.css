@@ -243,6 +243,17 @@ button, a[role="button"], .btn-transition {
   animation-play-state: paused;
 }
 
+/* Postal stamp serrated border effect */
+.postal-stamp {
+  background: radial-gradient(circle at 0 50%, transparent 3px, #FDF4E3 3.5px) 0 0 / 10px 10px repeat-y,
+              radial-gradient(circle at 100% 50%, transparent 3px, #FDF4E3 3.5px) 100% 0 / 10px 10px repeat-y;
+  background-color: #FDF4E3;
+}
+
+.font-instrument {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
 /* Accessibility: Full Prefers Reduced Motion Guard */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
