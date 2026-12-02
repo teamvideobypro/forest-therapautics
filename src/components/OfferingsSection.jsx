@@ -6,13 +6,13 @@ import { OFFERINGS_DATA } from '../data/sanctuaryData';
 
 
 export default function OfferingsSection({
-  onBookImmersion,
-  onBookSoulMirror,
-  onOpenSoulCall,
-  onReserveGathering,
   stripInspectorActive
 }) {
   const { livingEarthImmersion, soulMirrorSuite, upcomingGatherings } = OFFERINGS_DATA;
+
+  const openBookingPage = (url) => {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <section 
@@ -47,7 +47,7 @@ export default function OfferingsSection({
             </div>
 
             <button
-              onClick={onOpenSoulCall}
+              onClick={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
               className="px-6 py-3 rounded-full bg-white hover:bg-white/90 text-[#131914] font-medium text-xs sm:text-sm tracking-wide transition-all self-start md:self-auto shrink-0 shadow-sm hover-lift"
             >
               Book Session
@@ -58,7 +58,7 @@ export default function OfferingsSection({
           <div className="divide-y divide-white/10">
             {/* Row 1: Living Earth Immersion */}
             <div 
-              onClick={() => onBookImmersion(livingEarthImmersion)}
+              onClick={() => openBookingPage('https://foresttherapeutics.us/living-earth-immersion')}
               className="py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll stagger-1"
             >
               <div className="md:w-1/3">
@@ -91,7 +91,7 @@ export default function OfferingsSection({
               return (
                 <div
                   key={session.id}
-                  onClick={() => onBookSoulMirror(session)}
+                  onClick={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
                   className={`py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll ${staggerRow}`}
                 >
                   <div className="md:w-1/3">
@@ -122,7 +122,7 @@ export default function OfferingsSection({
 
             {/* Row 5: Upcoming Public Gatherings */}
             <div 
-              onClick={() => onReserveGathering(upcomingGatherings[0])}
+              onClick={() => openBookingPage('https://foresttherapeutics.us/')}
               className="py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer group hover:bg-white/5 px-4 -mx-4 rounded-2xl transition-colors reveal-on-scroll stagger-4"
             >
               <div className="md:w-1/3">

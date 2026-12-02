@@ -3,8 +3,6 @@ import { THREE_HOUSES } from '../data/sanctuaryData';
 
 export default function ThreeHousesSection({
   onExploreWix,
-  onOpenClassroomModal,
-  onOpenCommunityModal,
   stripInspectorActive
 }) {
   return (
@@ -103,7 +101,14 @@ export default function ThreeHousesSection({
                 <div className={`pt-4 border-t ${borderLine}`}>
                   {isWix && (
                     <button
-                      onClick={() => onExploreWix && onExploreWix('wix')}
+                      onClick={() => {
+                        if (onExploreWix) {
+                          onExploreWix();
+                        } else {
+                          const el = document.getElementById('schools');
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
                       className="w-full py-3 rounded-full bg-[#131914] text-white hover:bg-[#222B23] text-xs font-medium uppercase tracking-wider transition-colors shadow-xs"
                     >
                       Explore Public Sanctuary
@@ -111,23 +116,27 @@ export default function ThreeHousesSection({
                   )}
 
                   {isClassroom && (
-                    <button
-                      onClick={() => onOpenClassroomModal && onOpenClassroomModal('skillspring')}
+                    <a
+                      href="https://www.skillshare.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-full py-3 rounded-full bg-white text-[#131914] hover:bg-white/90 text-xs font-medium uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
                     >
                       <span>Enter Classroom Portal</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                    </a>
                   )}
 
                   {isCommunity && (
-                    <button
-                      onClick={() => onOpenCommunityModal && onOpenCommunityModal('withme')}
+                    <a
+                      href="https://withme.co/sanctuary/forest-therapeutics"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="w-full py-3 rounded-full bg-[#131914] text-white hover:bg-[#222B23] text-xs font-medium uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
                     >
                       <span>Enter Member Community</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                    </a>
                   )}
                 </div>
               </div>

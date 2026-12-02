@@ -12,13 +12,11 @@ import LeadMagnetFooter from './components/LeadMagnetFooter';
 import BlueprintView from './components/BlueprintView';
 
 // Modals & Drawers
-import SoulCallModal from './components/modals/SoulCallModal';
 import SanctuaryGuideDrawer from './components/modals/SanctuaryGuideDrawer';
 import CurriculumModal from './components/modals/CurriculumModal';
 import ScholarshipModal from './components/modals/ScholarshipModal';
 import ArticleReaderModal from './components/modals/ArticleReaderModal';
 import SearchModal from './components/modals/SearchModal';
-import HouseDetailModal from './components/modals/HouseDetailModal';
 import MembershipModal from './components/modals/MembershipModal';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { Play, X, Sparkles, BookOpen, ShieldCheck } from 'lucide-react';
@@ -31,10 +29,8 @@ export default function App() {
   useScrollReveal(currentView);
 
   // Modal open states
-  const [isSoulCallOpen, setIsSoulCallOpen] = useState(false);
   const [isAiGuideOpen, setIsAiGuideOpen] = useState(false);
   const [curriculumModal, setCurriculumModal] = useState({ isOpen: false, mode: 'yellow-envelope' });
-  const [houseModal, setHouseModal] = useState({ isOpen: false, houseId: 'skillspring' });
   const [membershipModal, setMembershipModal] = useState({ isOpen: false, tier: 'second-ascension' });
   const [isScholarshipOpen, setIsScholarshipOpen] = useState(false);
   const [activeArticle, setActiveArticle] = useState(null);
@@ -42,12 +38,10 @@ export default function App() {
   const [activeVideoModal, setActiveVideoModal] = useState(null);
   const [videoIframeLoaded, setVideoIframeLoaded] = useState(false);
   const [activeCourseModal, setActiveCourseModal] = useState(null);
-  const [selectedOffering, setSelectedOffering] = useState(null);
   const [legalModal, setLegalModal] = useState(null);
 
-  const openBookingModal = (offering = null) => {
-    setSelectedOffering(offering);
-    setIsSoulCallOpen(true);
+  const openBookingPage = (url = 'https://foresttherapeutics.us/soulmirror-guidance') => {
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const navigateToSection = (sectionId) => {
@@ -67,7 +61,7 @@ export default function App() {
     <div className="min-h-screen bg-[#F6F1E7] text-[#3B2E26] selection:bg-[#C99738]/30 selection:text-[#1F362C]">
       {/* Global Sanctuary Header */}
       <SanctuaryHeader
-        onOpenSoulCall={() => openBookingModal(null)}
+        onOpenSoulCall={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
         onOpenSearch={() => setIsSearchOpen(true)}
         onNavigateSection={navigateToSection}
       />
@@ -78,7 +72,7 @@ export default function App() {
           {/* Section 1: Grounding Sanctuary Hero */}
           <HeroSection
             onExploreSchools={() => navigateToSection('schools')}
-            onBookGuidance={() => openBookingModal(null)}
+            onBookGuidance={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
             stripInspectorActive={stripInspectorActive}
           />
 
@@ -89,9 +83,7 @@ export default function App() {
 
           {/* Section 3: The Three Houses Ecosystem */}
           <ThreeHousesSection
-            onExploreWix={(id) => setHouseModal({ isOpen: true, houseId: id || 'wix' })}
-            onOpenClassroomModal={(id) => setHouseModal({ isOpen: true, houseId: id || 'skillspring' })}
-            onOpenCommunityModal={(id) => setHouseModal({ isOpen: true, houseId: id || 'withme' })}
+            onExploreWix={() => navigateToSection('schools')}
             stripInspectorActive={stripInspectorActive}
           />
 
@@ -105,10 +97,6 @@ export default function App() {
 
           {/* Section 5: 1:1 Offerings, Bookings & Public Gatherings */}
           <OfferingsSection
-            onBookImmersion={(immersion) => openBookingModal(immersion)}
-            onBookSoulMirror={(session) => openBookingModal(session)}
-            onOpenSoulCall={() => openBookingModal(null)}
-            onReserveGathering={(gathering) => openBookingModal(gathering)}
             stripInspectorActive={stripInspectorActive}
           />
 
@@ -137,7 +125,7 @@ export default function App() {
           {/* Section 10: Lead Magnet Email Course & Global Footer */}
           <LeadMagnetFooter
             onNavigateSection={navigateToSection}
-            onOpenSoulCall={() => openBookingModal(null)}
+            onOpenSoulCall={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
             onOpenScholarship={() => setIsScholarshipOpen(true)}
             onOpenLegal={(type) => setLegalModal(type)}
             stripInspectorActive={stripInspectorActive}
@@ -153,7 +141,7 @@ export default function App() {
           />
           <LeadMagnetFooter
             onNavigateSection={navigateToSection}
-            onOpenSoulCall={() => openBookingModal(null)}
+            onOpenSoulCall={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
             onOpenScholarship={() => setIsScholarshipOpen(true)}
             onOpenLegal={(type) => setLegalModal(type)}
             stripInspectorActive={false}
@@ -175,31 +163,16 @@ export default function App() {
       </div>
 
       {/* All Drawers & Modals */}
-      <SoulCallModal
-        isOpen={isSoulCallOpen}
-        offering={selectedOffering}
-        onClose={() => {
-          setIsSoulCallOpen(false);
-          setSelectedOffering(null);
-        }}
-      />
-
       <SanctuaryGuideDrawer
         isOpen={isAiGuideOpen}
         onClose={() => setIsAiGuideOpen(false)}
-      />
-
-      <HouseDetailModal
-        isOpen={houseModal.isOpen}
-        initialHouseId={houseModal.houseId}
-        onClose={() => setHouseModal(prev => ({ ...prev, isOpen: false }))}
       />
 
       <MembershipModal
         isOpen={membershipModal.isOpen}
         initialTier={membershipModal.tier}
         onClose={() => setMembershipModal(prev => ({ ...prev, isOpen: false }))}
-        onOpenSoulCall={() => setIsSoulCallOpen(true)}
+        onOpenSoulCall={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
         onOpenScholarship={() => setIsScholarshipOpen(true)}
       />
 
@@ -207,7 +180,7 @@ export default function App() {
         isOpen={curriculumModal.isOpen}
         mode={curriculumModal.mode}
         onClose={() => setCurriculumModal({ isOpen: false, mode: 'yellow-envelope' })}
-        onOpenSoulCall={() => setIsSoulCallOpen(true)}
+        onOpenSoulCall={() => openBookingPage('https://foresttherapeutics.us/soulmirror-guidance')}
       />
 
       <ScholarshipModal
@@ -355,7 +328,7 @@ export default function App() {
                 <button
                   onClick={() => {
                     setActiveCourseModal(null);
-                    openBookingModal(null);
+                    openBookingPage('https://foresttherapeutics.us/soulmirror-guidance');
                   }}
                   className="px-6 py-3 rounded-full bg-[#131914] hover:bg-[#253026] text-white text-xs font-medium uppercase tracking-wider transition-colors shadow-xs"
                 >
