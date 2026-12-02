@@ -26,14 +26,14 @@ export const THREE_HOUSES = [
     houseNumber: "House I",
     title: "The Public House",
     platform: "Wix Native Editor",
-    role: "Front Door, Archive, Store & Bookings",
+    role: "Front Door, Self-Serve Archive & Bookings",
     badge: "You Are Here (Wix)",
     isCurrent: true,
-    description: "The welcoming sunlit clearing. Holds the public knowledge archive, 1:1 SoulMirror scheduling, Wix Events calendar, Stripe-powered apothecary store, and media center—structured strictly with standard Wix strips so Telu'an has complete sovereign editing control without developer lock-in.",
+    description: "The welcoming sunlit clearing. Holds complete, transparent program descriptions, 1:1 SoulMirror & Living Earth scheduling, Wix Events calendar, lightweight media center, and blog—structured strictly with standard Wix strips for full owner control.",
     features: [
       "Zero-code drag-and-drop native editing",
+      "Self-serve program details & transparent pricing",
       "Wix Bookings (SoulMirror & Immersion sync with Zoom)",
-      "Wix Stores (Stripe-only, physical & digital fulfillment)",
       "Wix Events (Public moon circles & open houses)",
       "Global SEO & AI Discoverability schema (GEO/AIO)"
     ],
@@ -44,11 +44,11 @@ export const THREE_HOUSES = [
     id: "skillspring",
     houseNumber: "House II",
     title: "The Structured Classroom",
-    platform: "SkillSpring Portal",
+    platform: "SkillSpring / Skillshare Portal",
     role: "University Coursework & PATH Certifications",
     badge: "Connected Portal",
     isCurrent: false,
-    description: "The dedicated digital academy. Students sign in to progress through self-paced video lectures, downloadable audio grimoires, contemplative exercises, and track their multi-tiered PATH Stewardship Certifications.",
+    description: "The dedicated digital academy. Structured courses, student progress tracking, contemplative exercises, and multi-tiered PATH Stewardship Certifications live seamlessly in our external classroom portal.",
     features: [
       "Structured syllabus & module progression",
       "Unlisted protected video & audio streaming",
@@ -56,7 +56,7 @@ export const THREE_HOUSES = [
       "4-Level PATH Stewardship certificate generation",
       "Seamless single-click doorway from Wix header"
     ],
-    actionText: "Enter Classroom Doorway ↗",
+    actionText: "Browse Courses in Classroom ↗",
     route: "classroom"
   },
   {
@@ -64,13 +64,13 @@ export const THREE_HOUSES = [
     houseNumber: "House III",
     title: "The Inner Circle",
     platform: "WithMe Sanctuary",
-    role: "Private Member Community & Live Coaching",
+    role: "Private Member Community & Live Classes",
     badge: "Connected Portal",
     isCurrent: false,
-    description: "The private sovereign communion space—wholly free from algorithmic feeds, advertising, or big-tech noise. Where School of Light members gather for live moon broadcasts, study circles, mentor chats, and prayer threads.",
+    description: "The private sovereign communion space—wholly free from algorithmic feeds, advertising, or big-tech noise. Hosts our private member community, membership tiers, live member classes, and student coaching.",
     features: [
       "Sovereign ad-free member feeds & circles",
-      "Live interactive group video broadcasts",
+      "Membership tiers & live member-only classes",
       "Direct group coaching with Telu'an Veyar",
       "Student prayer & reflection threads",
       "Mobile iOS & Android member app access"
@@ -148,7 +148,7 @@ export const SCHOOLS_DATA = {
           "Monthly 1:1 Compass Call (30 min) with Telu'an Veyar",
           "Complete 4-Level PATH Stewardship & Ministerial Ordination",
           "Exclusive behind-the-scenes transmissions & teachings",
-          "15% honor discount across the entire Apothecary Shop"
+          "Month-to-month, no commitment — cancel anytime"
         ],
         cta: "Step into All Access"
       }
@@ -495,36 +495,32 @@ export const MEDIA_DATA = {
 
 export const FAQ_DATA = [
   {
-    q: "How do Wix, SkillSpring, and WithMe work together as 'Three Houses'?",
-    a: "The ecosystem is designed so each platform does what it excels at, giving visitors and students a seamless experience without confusing overlap. **Wix (House I)** is the Public House and Front Door—handling general browsing, transparent pricing, 1:1 SoulMirror scheduling, Wix Events, the media archive, and the Stripe-powered apothecary store. **SkillSpring (House II)** is the Structured Classroom—students log in for video lessons, syllabus tracking, and PATH certifications. **WithMe (House III)** is the Inner Circle—a private ad-free member community for live video broadcasts, study circles, and daily contemplation threads. You only ever checkout on Wix; access credentials to SkillSpring and WithMe are provided instantly via automated welcome emails."
+    q: "How do Wix, SkillSpring / Skillshare, and WithMe work together as 'Three Houses'?",
+    a: "The ecosystem is designed so each platform does what it excels at, giving visitors and students a seamless experience without confusing overlap. **Wix (House I)** is the Public House and Front Door—housing complete self-serve program details, transparent pricing, 1:1 SoulMirror & Living Earth scheduling, Wix Events, the media center, and blog. **SkillSpring / Skillshare (House II)** is the Structured Classroom—where students access self-paced video lessons, student tracking, and PATH certifications. **WithMe (House III)** is the Inner Circle—our private, ad-free member community hosting membership tiers, live member classes, and student coaching."
   },
   {
-    q: "What is Eco-Christed Living, and does it require Christian dogma or church membership?",
-    a: "Eco-Christed Living is an original civilizational and cultural framework originating through Telu'an Veyar—it is **not a traditional religion, church, or dogmatic denomination**. The term 'Christed' refers to the cosmic, unfallen coherence of the awakened human heart in direct communion with Divine Source, while 'Eco' honors the living intelligence, soil, and seasons of the Earth. It welcomes people of all backgrounds, interfaith seekers, and those who have felt alienated by institutional religion. There is no dogma, no hierarchy, and no pressure to conform."
+    q: "What are the cancellation & commitment policies for The School of Light and Yellow Envelope Seminary?",
+    a: "Both divisions honor your complete spiritual sovereignty with zero long-term contracts. **The School of Light** is a month-to-month subscription with no commitment—you can cancel or pause anytime. **Yellow Envelope Seminary** is also month-to-month, pay-per-lesson by level with no commitment, allowing you to move entirely at your own pace."
   },
   {
-    q: "How does the Yellow Envelope Seminary physical mailing work?",
-    a: "Yellow Envelope Seminary is a 4-year correspondence mystery school delivered directly to your physical mailbox via USPS. Each month, you receive a heavy goldenrod yellow envelope containing 20 pages printed on Earth Yellow paper, vintage woodcut artwork, hand-tied botanical allies, consecrated resins or stones, and contemplative prompts. It is strictly pay-per-lesson ($25/lesson after the $30 first lesson) with **no locked contracts**. You can pause, skip, or cancel your shipments at any time from your member dashboard."
+    q: "How does the Yellow Envelope Seminary correspondence-by-mail training work?",
+    a: "Yellow Envelope Seminary is a tactile, self-paced mystery school delivered directly to your physical mailbox. Each month, Telu'an personally prepares and mails your goldenrod yellow envelope containing a 20-page hand-printed lesson on Earth Yellow paper, vintage woodcut artwork, and companion materials. You simply choose your level (Level 1, Level 2, or Level 3+) and pay per lesson ($25/lesson after the $30 first lesson) with zero ongoing lock-in."
   },
   {
-    q: "What is the difference between SoulMirror Guidance and standard therapy or life coaching?",
-    a: "SoulMirror Guidance is a sacred, non-clinical reflective container. Unlike conventional talk therapy, we do not view you as broken, disordered, or needing to be 'fixed.' Unlike traditional life coaching, we do not push goal-driven hustle or performance pressure. SoulMirror acts as an unclouded mirror held up to your living soul—using somatic attunement, elemental presence, and deep spiritual witnessing to help you recognize and trust your own inherent coherence."
+    q: "How do enrollment agreements and automated welcome packages work?",
+    a: "Every enrollment and 1:1 booking includes a clear, digital acceptance of student agreements, releases, and terms ('I have read and agree'). Immediately upon completing your enrollment or booking, our automated sequence delivers your welcome package—and for SoulMirror Guidance or Living Earth Immersion, your dedicated first-session preparation package arrives straight to your inbox."
+  },
+  {
+    q: "How do I book SoulMirror Guidance or a Living Earth Immersion?",
+    a: "You can book directly online through our 1:1 Guidance section without needing to email back and forth. Choose your session type—online via Zoom or in-person in sacred woodland—select an open time, complete the brief digital agreement, and your Zoom link, calendar confirmation, and first-session preparation package are sent automatically."
+  },
+  {
+    q: "What is Eco-Christed Living, and does it require church membership or dogma?",
+    a: "Eco-Christed Living is an original civilizational and cultural framework originating through Telu'an Veyar—it is **not a traditional religion, church, or dogmatic denomination**. We honor Christ Consciousness as an inner frequency of unfallen heart coherence in direct communion with Divine Source, while 'Eco' honors the living intelligence of the Earth. Seekers of all backgrounds are welcomed with zero dogma."
   },
   {
     q: "What is the Living Root Scholarship, and how do I apply?",
-    a: "The Living Root Scholarship embodies our sacred principle: *'No sincere soul is ever turned away for want of means.'* We reserve scholarship seats and tuition reductions for sincere seekers experiencing tighter financial seasons. Sincere students can email scholarship@foresttherapeutics.us with a brief personal note describing their resonance with the teachings. Applications are reviewed with warmth, confidentiality, and zero invasive financial auditing."
-  },
-  {
-    q: "Why does Forest Therapeutics use Stripe exclusively rather than PayPal?",
-    a: "To ensure serene, seamless, and secure transactions without disruptive third-party redirects, invasive popups, or cluttered merchant banners. Stripe powers all one-time apothecary purchases, 1:1 bookings, and ongoing seminary subscriptions with bank-level encryption, Apple Pay, Google Pay, and global credit cards."
-  },
-  {
-    q: "Can international students outside the US participate in the Yellow Envelope Seminary?",
-    a: "Yes! While physical shipping times vary across Europe, Canada, Australia, and worldwide, we happily ship envelopes globally with international postage calculated at checkout. International students can also opt for the Digital Audio Companion (+ $11/mo) to receive high-resolution printable grimoire sheets and audio transmissions on the exact day shipments depart."
-  },
-  {
-    q: "How does the Monthly 1:1 Compass Call work in The School of Light All Access tier?",
-    a: "Students enrolled in the All Access Stewardship tier ($111/month) receive a private booking link each month to schedule a dedicated 30-minute 1:1 Compass Call directly with Telu'an Veyar via Zoom or phone. This call provides personal mentorship, spiritual discernment, and tailored support for your PATH Stewardship progress."
+    a: "The Living Root Scholarship embodies our sacred principle: *'No sincere soul is ever turned away for want of means.'* We reserve scholarship seats and tuition support for sincere seekers experiencing tighter financial seasons. Simply email scholarship@foresttherapeutics.us with a brief note describing your resonance with the teachings."
   }
 ];
 

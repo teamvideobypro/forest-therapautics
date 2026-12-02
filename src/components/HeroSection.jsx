@@ -6,12 +6,12 @@ export default function HeroSection({
   stripInspectorActive
 }) {
   const tickerItems = [
-    "Founding Year Opening Oct 31, 2026",
-    "Global Online & By-Mail Seminary",
-    "Roku & Fire TV Channel 436",
-    "Eco-Christed Living Sanctuary",
-    "Sovereign Spirit & Living Earth",
-    "Unhurried Presence"
+    "Rooted in Light, Embodied on Earth",
+    "Spiritual Seminary & Online University",
+    "Forest Therapy & Embodiment",
+    "Christ Consciousness as an Inner Frequency",
+    "Month-to-Month • Zero Contracts",
+    "Founded by Telu'an Veyar"
   ];
 
   return (
@@ -57,7 +57,7 @@ export default function HeroSection({
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white/90 text-xs hero-fade-badge">
             <Sparkles className="w-3.5 h-3.5 text-[#D6E3CE]" />
             <span className="tracking-wide text-[11px] font-medium">
-              Eco-Christed Living • Spiritual Seminary & University
+              Rooted in Light, Embodied on Earth • Founded by Telu'an Veyar
             </span>
           </div>
 
@@ -68,7 +68,7 @@ export default function HeroSection({
 
           {/* Subtitle */}
           <p className="font-sans text-base sm:text-lg md:text-xl text-white/85 font-normal leading-relaxed max-w-2xl hero-fade-desc">
-            Where nature, presence, and the awakened heart restore what modern living has quieted. You are not broken. You are remembering—and this is where that remembering has a home.
+            A spiritual seminary, online university, and healing practice for forest therapy, earth-based spirituality, embodiment, and Christ Consciousness as an inner frequency.
           </p>
 
           {/* Pill Action Buttons */}

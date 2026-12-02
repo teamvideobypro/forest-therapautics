@@ -46,8 +46,8 @@ export default function MediaCenterSection({
 
         {/* 3 Editorial Cards Grid from Reference */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Card 1: Broadcast Video Card */}
-          <div
+          {/* Card 1: Broadcast Video & Podcast Facade Card */}
+          <article
             onClick={() => onPlayEpisode(broadcastCard.videoPreview)}
             className="rounded-3xl bg-white border border-[#E8E5DD] overflow-hidden p-4 flex flex-col justify-between hover-lift shadow-xs cursor-pointer group reveal-on-scroll stagger-1"
           >
@@ -56,6 +56,7 @@ export default function MediaCenterSection({
                 <img
                   src={broadcastCard.videoPreview.thumbnail}
                   alt={broadcastCard.videoPreview.title}
+                  loading="lazy"
                   className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
@@ -64,12 +65,12 @@ export default function MediaCenterSection({
                   </div>
                 </div>
                 <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#131914]/80 text-white">
-                  Roku TV Ch 436
+                  A Circle of Light Podcast • YouTube
                 </span>
               </div>
 
               <div className="text-[10px] font-mono uppercase text-[#656C64] mb-1.5">
-                Episode Transmission • 48:15
+                Lightweight Video Facade • 48:15
               </div>
               <h3 className="font-sans font-semibold text-lg text-[#131914] mb-2 group-hover:text-[#656C64] transition-colors line-clamp-2">
                 {broadcastCard.videoPreview.title}
@@ -77,13 +78,13 @@ export default function MediaCenterSection({
             </div>
 
             <div className="pt-3 border-t border-[#E8E5DD] flex items-center justify-between text-xs font-semibold text-[#131914]">
-              <span>Watch Transmission</span>
+              <span>Play Teaching</span>
               <ArrowRight className="w-4 h-4" />
             </div>
-          </div>
+          </article>
 
           {/* Card 2: Article 1 (The Golden Thread Principle) */}
-          <div
+          <article
             onClick={() => onOpenArticle(recentHubArticles[0])}
             className="rounded-3xl bg-white border border-[#E8E5DD] overflow-hidden p-4 flex flex-col justify-between hover-lift shadow-xs cursor-pointer group reveal-on-scroll stagger-2"
           >
@@ -92,6 +93,7 @@ export default function MediaCenterSection({
                 <img
                   src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
                   alt={recentHubArticles[0].title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/90 text-[#131914]">
@@ -116,10 +118,10 @@ export default function MediaCenterSection({
               <span>Read Essay</span>
               <ArrowRight className="w-4 h-4" />
             </div>
-          </div>
+          </article>
 
           {/* Card 3: Article 2 (The Second Ascension) */}
-          <div
+          <article
             onClick={() => onOpenArticle(recentHubArticles[1])}
             className="rounded-3xl bg-white border border-[#E8E5DD] overflow-hidden p-4 flex flex-col justify-between hover-lift shadow-xs cursor-pointer group reveal-on-scroll stagger-3"
           >
@@ -128,6 +130,7 @@ export default function MediaCenterSection({
                 <img
                   src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80"
                   alt={recentHubArticles[1].title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/90 text-[#131914]">
@@ -152,7 +155,7 @@ export default function MediaCenterSection({
               <span>Read Essay</span>
               <ArrowRight className="w-4 h-4" />
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>

@@ -13,9 +13,9 @@ export default function SearchModal({ isOpen, onClose, onSelectResult }) {
     { title: "The School of Light (Digital University)", type: "School", section: "schools", desc: "4-tier PATH Certification university and WithMe community." },
     { title: "Yellow Envelope Seminary (By Mail)", type: "Seminary", section: "schools", desc: "4-year correspondence mystery school printed on Earth Yellow paper." },
     { title: "The Sovereign Signal Framework", type: "Course", section: "schools", desc: "AI as a sovereign mirror of self-discovery ($22 mini-course)." },
-    { title: "Living Earth Remembrance Immersion", type: "Offering", section: "offerings", desc: "3.5-hr in-person woodland alignment rite ($1,111)." },
-    { title: "SoulMirror Guidance Suite", type: "Offering", section: "offerings", desc: "1:1 reflective containers online or in-person ($296–$1,776)." },
-    { title: "Forest Coherence Anointing Oil", type: "Apothecary", section: "apothecary", desc: "Small-batch cedar, spikenard, and wild pine resin oil ($48)." },
+    { title: "Living Earth Remembrance Immersion", type: "Offering", section: "offerings", desc: "3.5-hr woodland alignment rite or remote somatic attunement ($1,111)." },
+    { title: "SoulMirror Guidance Suite", type: "Offering", section: "offerings", desc: "1:1 reflective containers online via Zoom or in-person ($296–$1,776)." },
+    { title: "A Circle of Light Podcast & TV", type: "Media", section: "media", desc: "Broadcast television on Roku/Fire TV Ch 436, Podcast & YouTube teachings." },
     { title: "The Living Root Scholarship Fund", type: "Scholarship", section: "founder", desc: "Tuition support for sincere seekers in tighter financial seasons." },
     { title: "What Is Eco-Christed Living? (Free 3-Lesson Course)", type: "Free Gift", section: "footer", desc: "Introductory email course on the Two Ascensions." },
     ...FAQ_DATA.map(f => ({ title: f.q, type: "FAQ", section: "faq", desc: f.a }))
@@ -50,7 +50,7 @@ export default function SearchModal({ isOpen, onClose, onSelectResult }) {
           <input
             type="text"
             autoFocus
-            placeholder="Search offerings, schools, philosophy, or apothecary..."
+            placeholder="Search offerings, schools, philosophy, or media..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full bg-transparent text-sm text-[#1F362C] focus:outline-hidden placeholder-[#6B5B4E]/60"

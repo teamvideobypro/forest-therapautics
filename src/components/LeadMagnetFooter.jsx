@@ -76,7 +76,7 @@ export default function LeadMagnetFooter({
               A gentle note in <span className="font-accent-light">your inbox.</span>
             </h4>
             <p className="text-xs text-white/70 leading-relaxed">
-              Receive <strong className="text-white font-medium">What Is Eco-Christed Living</strong>: A quiet, three-lesson email introduction to the Two Ascensions and nervous system coherence.
+              Receive <strong className="text-white font-medium">What Is Eco-Christed Living</strong>: Our automated free welcome gift &amp; three-lesson email introduction to the Two Ascensions and nervous system coherence.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export default function LeadMagnetFooter({
         </div>
 
         {/* 4 Navigation Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-xs text-white/70">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-xs text-white/70">
           <div className="space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-wider text-white font-bold">
               Schools & Courses
@@ -145,27 +145,27 @@ export default function LeadMagnetFooter({
 
           <div className="space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-wider text-white font-bold">
-              1:1 Guidance & Shop
+              1:1 Guidance &amp; Community
             </div>
             <ul className="space-y-2">
-              <li>
-                <button onClick={() => onNavigateSection('offerings')} className="hover:text-white transition-colors">
-                  Living Earth Immersion ($1,111)
-                </button>
-              </li>
               <li>
                 <button onClick={() => onNavigateSection('offerings')} className="hover:text-white transition-colors">
                   SoulMirror Guidance Suite
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigateSection('apothecary')} className="hover:text-white transition-colors">
-                  Handmade by Telu'an Veyar
+                <button onClick={() => onNavigateSection('offerings')} className="hover:text-white transition-colors">
+                  Living Earth Immersion ($1,111)
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigateSection('apothecary')} className="hover:text-white transition-colors">
-                  Apothecary & Ritual Supplies
+                <button onClick={() => onNavigateSection('founder')} className="hover:text-white transition-colors">
+                  About Telu'an Veyar
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigateSection('three-houses')} className="hover:text-white transition-colors">
+                  WithMe Inner Community
                 </button>
               </li>
               <li>
@@ -178,14 +178,26 @@ export default function LeadMagnetFooter({
 
           <div className="space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-wider text-white font-bold">
-              Broadcast Media
+              Events &amp; Media
             </div>
             <ul className="space-y-2">
-              <li>Roku TV (Channel 436)</li>
-              <li>Amazon Fire TV (Channel 436)</li>
-              <li>YouTube Broadcasts</li>
-              <li>Substack Circle ($0 / $7)</li>
-              <li>WithMe Member Sanctuary</li>
+              <li>
+                <button onClick={() => onNavigateSection('media')} className="hover:text-white transition-colors">
+                  A Circle of Light Podcast
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigateSection('media')} className="hover:text-white transition-colors">
+                  YouTube Teachings
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigateSection('media')} className="hover:text-white transition-colors">
+                  Sanctuary Hub &amp; Blog
+                </button>
+              </li>
+              <li>Roku &amp; Fire TV (Channel 436)</li>
+              <li>Substack Circle</li>
             </ul>
           </div>
 
@@ -195,7 +207,7 @@ export default function LeadMagnetFooter({
             </div>
             <div className="space-y-1.5 font-mono text-[11px]">
               <div>{SANCTUARY_BRAND.phone}</div>
-              <div className="truncate">{SANCTUARY_BRAND.emailGeneral}</div>
+              <div className="break-all">{SANCTUARY_BRAND.emailGeneral}</div>
               <div className="text-white/50">Woodland Immersions by Appt.</div>
             </div>
             <div className="pt-1">
@@ -217,21 +229,21 @@ export default function LeadMagnetFooter({
         </div>
 
         {/* Bottom Legal & Compliance Strip */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/50 border-t border-white/10">
-          <div>
+        <div className="pt-4 pb-16 sm:pb-0 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/50 border-t border-white/10">
+          <div className="text-center sm:text-left">
             © 2026 Forest Therapeutics LLC • Founded by Telu'an Veyar • All Rights Reserved.
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4">
             <span className="hover:text-white cursor-pointer">Terms</span>
             <span>•</span>
             <span className="hover:text-white cursor-pointer">Privacy</span>
             <span>•</span>
             <span className="hover:text-white cursor-pointer">Student Agreements</span>
             <span>•</span>
-            <span className="text-[#D6E3CE] flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Stripe Secure Payments</span>
+            <span className="text-[#D6E3CE] flex items-center gap-1 whitespace-nowrap">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>Month-to-Month Sovereignty</span>
             </span>
           </div>
         </div>

@@ -155,7 +155,7 @@ export default function SchoolsSection({
               The School of Light <span className="font-accent">Membership.</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#656C64]">
-              Founding Year opening October 31, 2026. Zero contracts. Cancel or pause anytime with one click.
+              <strong className="text-[#131914] font-semibold">Month-to-month subscription, no commitment, cancel anytime.</strong> Founding Year opening October 31, 2026.
             </p>
           </div>
 
@@ -267,22 +267,25 @@ export default function SchoolsSection({
           </div>
         </div>
 
-        {/* PART 3: 4-STEP PROCESS CARDS (Yellow Envelope Seminary 4-Year Arc) */}
-        <div>
+        {/* PART 3: 4-STEP PROCESS CARDS (Yellow Envelope Seminary Level-by-Level) */}
+        <div id="yellow-envelope">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8 reveal-on-scroll">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E8E5DD] text-xs text-[#131914] font-medium shadow-xs mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#131914]" />
-                <span>By-Mail Mystery School</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C99738]" />
+                <span>Correspondence by Mail • Pay-Per-Lesson</span>
               </div>
               <h2 className="font-sans text-3xl sm:text-4xl font-semibold tracking-tight text-[#131914]">
-                The 4-Year Correspondence <span className="font-accent">Arc.</span>
+                Yellow Envelope <span className="font-accent">Seminary.</span>
               </h2>
+              <p className="text-xs sm:text-sm text-[#656C64] mt-2 max-w-2xl">
+                Tactile, self-paced mail-based spiritual training personally mailed by Telu'an. <strong className="text-[#131914] font-semibold">Month-to-month, pay-per-lesson with no commitment—move at your own pace.</strong>
+              </p>
             </div>
 
             <button
               onClick={() => onOpenYellowEnvelope()}
-              className="text-xs font-semibold text-[#131914] hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[#131914] hover:underline flex items-center gap-1 shrink-0"
             >
               <span>View Sample Postal Lesson</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -295,26 +298,35 @@ export default function SchoolsSection({
               return (
                 <div 
                   key={aIdx}
-                  className={`p-6 rounded-3xl bg-white border border-[#E8E5DD] shadow-xs flex flex-col justify-between hover-lift h-[220px] reveal-on-scroll stagger-${staggerArc}`}
+                  className={`p-6 rounded-3xl bg-white border border-[#E8E5DD] shadow-xs flex flex-col justify-between hover-lift min-h-[260px] reveal-on-scroll stagger-${staggerArc}`}
                 >
                   <div>
-                    <div className="w-7 h-7 rounded-full bg-[#F7F5F0] border border-[#E8E5DD] flex items-center justify-center font-mono text-xs font-bold text-[#131914] mb-3">
-                      0{aIdx + 1}
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="w-7 h-7 rounded-full bg-[#F7F5F0] border border-[#E8E5DD] flex items-center justify-center font-mono text-xs font-bold text-[#131914]">
+                        L{aIdx + 1}
+                      </div>
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EFE6D2] text-[#3B2E26] font-semibold">
+                        $25 / lesson
+                      </span>
                     </div>
                     <div className="font-sans font-semibold text-lg text-[#131914] mb-1">
-                      {arc.title}
+                      Level {aIdx + 1}: {arc.title}
                     </div>
                     <div className="text-[11px] font-mono text-[#656C64] uppercase tracking-wider mb-2">
                       {arc.element}
                     </div>
-                    <p className="text-xs text-[#656C64] leading-relaxed">
+                    <p className="text-xs text-[#656C64] leading-relaxed mb-4">
                       {arc.focus}
                     </p>
                   </div>
 
-                  <div className="text-[10px] font-mono text-[#131914]/70 pt-2 border-t border-[#E8E5DD]">
-                    {arc.year} • 12 Monthly Parcels
-                  </div>
+                  <button
+                    onClick={() => onOpenYellowEnvelope()}
+                    className="w-full py-2.5 rounded-full bg-[#F7F5F0] hover:bg-[#131914] text-[#131914] hover:text-white border border-[#E8E5DD] text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>Enroll Level {aIdx + 1}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               );
             })}

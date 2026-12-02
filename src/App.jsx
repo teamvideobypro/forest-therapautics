@@ -5,7 +5,6 @@ import PhilosophySection from './components/PhilosophySection';
 import ThreeHousesSection from './components/ThreeHousesSection';
 import SchoolsSection from './components/SchoolsSection';
 import OfferingsSection from './components/OfferingsSection';
-import ApothecarySection from './components/ApothecarySection';
 import MediaCenterSection from './components/MediaCenterSection';
 import FounderSection from './components/FounderSection';
 import KnowledgeFaqSection from './components/KnowledgeFaqSection';
@@ -14,7 +13,6 @@ import BlueprintView from './components/BlueprintView';
 
 // Modals & Drawers
 import SoulCallModal from './components/modals/SoulCallModal';
-import CartDrawer from './components/modals/CartDrawer';
 import SanctuaryGuideDrawer from './components/modals/SanctuaryGuideDrawer';
 import CurriculumModal from './components/modals/CurriculumModal';
 import ScholarshipModal from './components/modals/ScholarshipModal';
@@ -31,23 +29,9 @@ export default function App() {
 
   // Single-trigger scroll reveal hook
   useScrollReveal(currentView);
-  
-  // Cart state
-  const [cartItems, setCartItems] = useState([
-    {
-      id: "hand-oil-1",
-      title: "Forest Coherence Anointing Oil",
-      category: "handmade",
-      price: 48,
-      size: "30ml Violet Miron Glass",
-      quantity: 1,
-      image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80"
-    }
-  ]);
 
   // Modal open states
   const [isSoulCallOpen, setIsSoulCallOpen] = useState(false);
-  const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAiGuideOpen, setIsAiGuideOpen] = useState(false);
   const [curriculumModal, setCurriculumModal] = useState({ isOpen: false, mode: 'yellow-envelope' });
   const [houseModal, setHouseModal] = useState({ isOpen: false, houseId: 'skillspring' });
@@ -57,35 +41,6 @@ export default function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [activeVideoModal, setActiveVideoModal] = useState(null);
   const [activeCourseModal, setActiveCourseModal] = useState(null);
-
-  // Cart operations
-  const handleAddToCart = (product) => {
-    setCartItems((prev) => {
-      const existing = prev.find(item => item.id === product.id);
-      if (existing) {
-        return prev.map(item => 
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [...prev, { ...product, quantity: 1 }];
-    });
-  };
-
-  const handleUpdateQuantity = (id, newQty) => {
-    if (newQty <= 0) {
-      handleRemoveFromCart(id);
-      return;
-    }
-    setCartItems(prev => prev.map(item => item.id === id ? { ...item, quantity: newQty } : item));
-  };
-
-  const handleRemoveFromCart = (id) => {
-    setCartItems(prev => prev.filter(item => item.id !== id));
-  };
-
-  const handleClearCart = () => {
-    setCartItems([]);
-  };
 
   const navigateToSection = (sectionId) => {
     if (currentView !== 'homepage') {
@@ -105,8 +60,6 @@ export default function App() {
       {/* Global Sanctuary Header */}
       <SanctuaryHeader
         onOpenSoulCall={() => setIsSoulCallOpen(true)}
-        onOpenCart={() => setIsCartOpen(true)}
-        cartCount={cartItems.reduce((acc, i) => acc + i.quantity, 0)}
         onOpenSearch={() => setIsSearchOpen(true)}
         onNavigateSection={navigateToSection}
       />
@@ -151,17 +104,7 @@ export default function App() {
             stripInspectorActive={stripInspectorActive}
           />
 
-          {/* Section 6: The Sanctuary Shop & Apothecary */}
-          <ApothecarySection
-            onAddToCart={handleAddToCart}
-            onQuickViewProduct={(prod) => {
-              handleAddToCart(prod);
-              setIsCartOpen(true);
-            }}
-            stripInspectorActive={stripInspectorActive}
-          />
-
-          {/* Section 7: Media Center & Broadcast TV */}
+          {/* Section 6: Media Center & Broadcast TV */}
           <MediaCenterSection
             onOpenArticle={(art) => setActiveArticle(art)}
             onPlayEpisode={(ep) => setActiveVideoModal(ep)}
@@ -222,15 +165,6 @@ export default function App() {
       <SoulCallModal
         isOpen={isSoulCallOpen}
         onClose={() => setIsSoulCallOpen(false)}
-      />
-
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cartItems={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveFromCart}
-        onClearCart={handleClearCart}
       />
 
       <SanctuaryGuideDrawer

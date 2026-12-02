@@ -39,15 +39,18 @@ export default function OfferingsSection({
                 <span>Direct Guidance & Living Gatherings</span>
               </div>
               <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white leading-tight">
-                Find the container that <span className="font-accent-light">fits your rhythm.</span>
+                1:1 Guidance & <span className="font-accent-light">Living Immersions.</span>
               </h2>
+              <p className="text-xs sm:text-sm text-white/75 max-w-2xl leading-relaxed">
+                Available online via Zoom or in-person in sacred woodland. Every booking includes an <strong className="text-[#D6E3CE] font-medium">automated welcome &amp; first-session preparation package</strong> plus digital agreement confirmation.
+              </p>
             </div>
 
             <button
               onClick={onOpenSoulCall}
               className="px-6 py-3 rounded-full bg-white hover:bg-white/90 text-[#131914] font-medium text-xs sm:text-sm tracking-wide transition-all self-start md:self-auto shrink-0 shadow-sm hover-lift"
             >
-              Book Free Soul Call
+              Book Session
             </button>
           </div>
 
@@ -63,7 +66,7 @@ export default function OfferingsSection({
                   {livingEarthImmersion.title}
                 </div>
                 <div className="text-xs text-white/60 font-mono mt-0.5">
-                  {livingEarthImmersion.duration} • In-Person Sacred Woodland
+                  {livingEarthImmersion.duration} • Online Zoom or In-Person Woodland
                 </div>
               </div>
 
@@ -75,9 +78,10 @@ export default function OfferingsSection({
                 <span className="font-sans font-semibold text-lg sm:text-xl text-white">
                   {livingEarthImmersion.price}
                 </span>
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-[#D6E3CE] group-hover:text-[#131914] transition-all">
-                  <ArrowRight className="w-4 h-4" />
-                </div>
+                <span className="px-3.5 py-1.5 rounded-full bg-white/10 group-hover:bg-[#D6E3CE] text-white group-hover:text-[#131914] text-xs font-medium transition-all flex items-center gap-1.5">
+                  <span>Book Session</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </div>
 
@@ -107,9 +111,10 @@ export default function OfferingsSection({
                     <span className="font-sans font-semibold text-lg sm:text-xl text-white">
                       {session.price}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white group-hover:bg-[#D6E3CE] group-hover:text-[#131914] transition-all">
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
+                    <span className="px-3.5 py-1.5 rounded-full bg-white/10 group-hover:bg-[#D6E3CE] text-white group-hover:text-[#131914] text-xs font-medium transition-all flex items-center gap-1.5">
+                      <span>Book Session</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
                 </div>
               );

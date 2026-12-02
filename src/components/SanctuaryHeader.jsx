@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { 
-  ShoppingBag, 
   Search, 
   Menu, 
   X, 
@@ -9,8 +8,6 @@ import {
 
 export default function SanctuaryHeader({
   onOpenSoulCall,
-  onOpenCart,
-  cartCount = 0,
   onOpenSearch,
   onNavigateSection
 }) {
@@ -56,17 +53,17 @@ export default function SanctuaryHeader({
           </div>
         </div>
 
-        {/* Center: 7 Calm Pathways (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-1">
+        {/* Center: 6 Calm Pathways (Desktop) */}
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {/* 1. Home */}
           <button
             onClick={() => handleNavClick('hero')}
-            className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors"
+            className="px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors whitespace-nowrap"
           >
             Home
           </button>
 
-          {/* 2. Schools & Courses (Dropdown) */}
+          {/* 2. Schools & University (Dropdown) */}
           <div 
             className="relative"
             onMouseEnter={() => setActiveDropdown('schools')}
@@ -74,10 +71,10 @@ export default function SanctuaryHeader({
           >
             <button
               onClick={() => handleNavClick('schools')}
-              className="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors"
+              className="flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors whitespace-nowrap"
             >
-              <span>Schools & Courses</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-50" />
+              <span>Schools & University</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-50 shrink-0" />
             </button>
 
             {activeDropdown === 'schools' && (
@@ -89,42 +86,38 @@ export default function SanctuaryHeader({
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-xs text-[#131914]">The School of Light</span>
-                      <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#131914]/8 text-[#131914] font-semibold">University</span>
+                      <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#131914]/8 text-[#131914] font-semibold">Month-to-Month</span>
                     </div>
-                    <p className="text-[11px] text-[#656C64] mt-1 leading-relaxed">Digital campus, live sessions & 4-tier PATH Certification.</p>
+                    <p className="text-[11px] text-[#656C64] mt-1 leading-relaxed">No commitment, cancel anytime • Digital campus & PATH Certification.</p>
                   </div>
 
                   <div 
-                    onClick={() => handleNavClick('schools')}
+                    onClick={() => handleNavClick('yellow-envelope')}
                     className="p-3 rounded-xl hover:bg-[#F7F5F0] cursor-pointer transition-colors border-l-2 border-[#D6E3CE]"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-xs text-[#131914]">Yellow Envelope Seminary</span>
                       <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#D6E3CE] text-[#131914] font-semibold">By Mail</span>
                     </div>
-                    <p className="text-[11px] text-[#656C64] mt-1 leading-relaxed">4-year correspondence mystery school printed on Earth Yellow paper.</p>
+                    <p className="text-[11px] text-[#656C64] mt-1 leading-relaxed">Self-paced pay-per-lesson correspondence printed on Earth Yellow paper.</p>
                   </div>
 
-                  <div className="pt-2 border-t border-[#E8E5DD] flex flex-col gap-1 text-[11px]">
-                    <button 
-                      onClick={() => handleNavClick('schools')}
-                      className="text-left px-2 py-1 text-[#656C64] hover:text-[#131914] font-medium"
-                    >
-                      • The Sovereign Signal Framework (AI as Sacred Mirror)
-                    </button>
-                    <button 
-                      onClick={() => handleNavClick('schools')}
-                      className="text-left px-2 py-1 text-[#656C64] hover:text-[#131914] font-medium"
-                    >
-                      • Thirteen Moons of Remembrance (Living Tarot)
-                    </button>
+                  <div 
+                    onClick={() => handleNavClick('three-houses')}
+                    className="p-3 rounded-xl hover:bg-[#F7F5F0] cursor-pointer transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-xs text-[#131914]">SkillSpring University</span>
+                      <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#F7F5F0] text-[#656C64] font-semibold">Portal</span>
+                    </div>
+                    <p className="text-[11px] text-[#656C64] mt-1 leading-relaxed">Structured courses, student tracking & certifications.</p>
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* 3. Offerings & Bookings */}
+          {/* 3. 1:1 Guidance & Immersions */}
           <div 
             className="relative"
             onMouseEnter={() => setActiveDropdown('offerings')}
@@ -132,10 +125,10 @@ export default function SanctuaryHeader({
           >
             <button
               onClick={() => handleNavClick('offerings')}
-              className="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors"
+              className="flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors whitespace-nowrap"
             >
-              <span>Offerings & Bookings</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-50" />
+              <span>1:1 Guidance & Immersions</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-50 shrink-0" />
             </button>
 
             {activeDropdown === 'offerings' && (
@@ -145,15 +138,15 @@ export default function SanctuaryHeader({
                     onClick={() => handleNavClick('offerings')}
                     className="p-2.5 rounded-xl hover:bg-[#F7F5F0] cursor-pointer"
                   >
-                    <div className="font-semibold text-[#131914] text-xs">Living Earth Immersion</div>
-                    <p className="text-[11px] text-[#656C64] mt-0.5">3.5-hr in-person woodland alignment ($1,111)</p>
+                    <div className="font-semibold text-[#131914] text-xs">SoulMirror Guidance</div>
+                    <p className="text-[11px] text-[#656C64] mt-0.5">1:1 reflective sessions via Zoom or in-person ($296–$1,776)</p>
                   </div>
                   <div 
                     onClick={() => handleNavClick('offerings')}
                     className="p-2.5 rounded-xl hover:bg-[#F7F5F0] cursor-pointer"
                   >
-                    <div className="font-semibold text-[#131914] text-xs">SoulMirror Guidance Suite</div>
-                    <p className="text-[11px] text-[#656C64] mt-0.5">1:1 reflective containers online or in-person ($296–$1,776)</p>
+                    <div className="font-semibold text-[#131914] text-xs">Living Earth Immersion</div>
+                    <p className="text-[11px] text-[#656C64] mt-0.5">3.5-hr woodland alignment or remote attunement ($1,111)</p>
                   </div>
                   <div 
                     onClick={onOpenSoulCall}
@@ -166,77 +159,69 @@ export default function SanctuaryHeader({
             )}
           </div>
 
-          {/* 4. Apothecary & Shop */}
+          {/* 4. Events & Media */}
           <div 
             className="relative"
-            onMouseEnter={() => setActiveDropdown('shop')}
+            onMouseEnter={() => setActiveDropdown('media')}
             onMouseLeave={() => setActiveDropdown(null)}
           >
             <button
-              onClick={() => handleNavClick('apothecary')}
-              className="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors"
+              onClick={() => handleNavClick('media')}
+              className="flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors whitespace-nowrap"
             >
-              <span>Apothecary</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-50" />
+              <span>Events & Media</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-50 shrink-0" />
             </button>
 
-            {activeDropdown === 'shop' && (
+            {activeDropdown === 'media' && (
               <div className="absolute top-full left-0 w-72 p-3 bg-white border border-[#E8E5DD] rounded-2xl shadow-xl z-50 animate-fadeIn mt-2">
                 <div className="space-y-1 text-xs">
                   <div 
-                    onClick={() => handleNavClick('apothecary')}
+                    onClick={() => handleNavClick('offerings')}
                     className="p-2.5 rounded-xl hover:bg-[#F7F5F0] cursor-pointer"
                   >
-                    <span className="font-semibold text-[#131914] text-xs block">Handmade by Telu'an Veyar</span>
-                    <span className="text-[11px] text-[#656C64]">Small-batch consecrated oils & talismans</span>
+                    <span className="font-semibold text-[#131914] text-xs block">Wix Events & Gatherings</span>
+                    <span className="text-[11px] text-[#656C64]">New Moon circles & Solstice open houses</span>
                   </div>
                   <div 
-                    onClick={() => handleNavClick('apothecary')}
+                    onClick={() => handleNavClick('media')}
                     className="p-2.5 rounded-xl hover:bg-[#F7F5F0] cursor-pointer"
                   >
-                    <span className="font-semibold text-[#131914] text-xs block">Apothecary & Ritual Supplies</span>
-                    <span className="text-[11px] text-[#656C64]">Wildcrafted herbs, censers & brassware</span>
+                    <span className="font-semibold text-[#131914] text-xs block">A Circle of Light Podcast</span>
+                    <span className="text-[11px] text-[#656C64]">Roku & Fire TV Ch 436 • Voices of New Earth</span>
                   </div>
                   <div 
-                    onClick={() => handleNavClick('apothecary')}
+                    onClick={() => handleNavClick('media')}
                     className="p-2.5 rounded-xl hover:bg-[#F7F5F0] cursor-pointer"
                   >
-                    <span className="font-semibold text-[#131914] text-xs block">Digital Courses & Guides</span>
-                    <span className="text-[11px] text-[#656C64]">Downloadable audio grimoires & PDFs</span>
+                    <span className="font-semibold text-[#131914] text-xs block">YouTube Teachings & Blog</span>
+                    <span className="text-[11px] text-[#656C64]">Lightweight teachings & philosophical essays</span>
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* 5. Media Center */}
-          <button
-            onClick={() => handleNavClick('media')}
-            className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors"
-          >
-            Media
-          </button>
-
-          {/* 6. Community */}
+          {/* 5. Community */}
           <button
             onClick={() => handleNavClick('three-houses')}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors"
+            className="flex items-center gap-1.5 px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors whitespace-nowrap"
           >
             <span>Community</span>
             <span className="text-[10px] font-mono px-2 py-0.2 bg-[#D6E3CE] text-[#131914] rounded-full font-bold">WithMe</span>
           </button>
 
-          {/* 7. About */}
+          {/* 6. About Telu'an */}
           <button
             onClick={() => handleNavClick('founder')}
-            className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors"
+            className="px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs font-medium text-[#131914] hover:bg-[#F2EFE8] transition-colors whitespace-nowrap"
           >
-            About
+            About Telu'an
           </button>
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {/* Search Trigger */}
           <button
             onClick={onOpenSearch}
@@ -247,27 +232,12 @@ export default function SanctuaryHeader({
             <Search className="w-4 h-4" />
           </button>
 
-          {/* Cart Trigger */}
-          <button
-            onClick={onOpenCart}
-            aria-label={`View cart (${cartCount} items)`}
-            className="relative p-2.5 rounded-full text-[#131914] hover:bg-[#F2EFE8] transition-colors"
-            title="View Apothecary Bag"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            {cartCount > 0 && (
-              <span className="absolute 1 top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#131914] text-white text-[10px] font-bold flex items-center justify-center">
-                {cartCount}
-              </span>
-            )}
-          </button>
-
-          {/* Primary Action Button: Free Soul Call */}
+          {/* Primary Action Button: Book a Session */}
           <button
             onClick={onOpenSoulCall}
-            className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#131914] hover:bg-[#253026] text-white text-xs font-medium tracking-wide transition-all shadow-xs"
+            className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#131914] hover:bg-[#253026] text-white text-xs font-medium tracking-wide transition-all shadow-xs whitespace-nowrap"
           >
-            <span>Free Soul Call</span>
+            <span>Book a Session</span>
           </button>
 
           {/* Mobile Menu Toggle */}
@@ -295,29 +265,22 @@ export default function SanctuaryHeader({
               onClick={() => handleNavClick('schools')}
               className="text-left font-medium text-[#131914] py-2 border-b border-[#E8E5DD] flex items-center justify-between"
             >
-              <span>Schools & Courses</span>
-              <span className="text-xs font-mono text-[#656C64]">University & By-Mail</span>
+              <span>Schools & University</span>
+              <span className="text-xs font-mono text-[#656C64]">School of Light & Seminary</span>
             </button>
             <button
               onClick={() => handleNavClick('offerings')}
               className="text-left font-medium text-[#131914] py-2 border-b border-[#E8E5DD] flex items-center justify-between"
             >
-              <span>Offerings & Bookings</span>
-              <span className="text-xs font-mono text-[#656C64]">SoulMirror</span>
-            </button>
-            <button
-              onClick={() => handleNavClick('apothecary')}
-              className="text-left font-medium text-[#131914] py-2 border-b border-[#E8E5DD] flex items-center justify-between"
-            >
-              <span>Apothecary & Shop</span>
-              <span className="text-xs font-mono text-[#656C64]">Handmade Oils</span>
+              <span>1:1 Guidance & Immersions</span>
+              <span className="text-xs font-mono text-[#656C64]">SoulMirror & Living Earth</span>
             </button>
             <button
               onClick={() => handleNavClick('media')}
               className="text-left font-medium text-[#131914] py-2 border-b border-[#E8E5DD] flex items-center justify-between"
             >
-              <span>Media Center</span>
-              <span className="text-xs font-mono text-[#656C64]">TV Channel 436</span>
+              <span>Events & Media</span>
+              <span className="text-xs font-mono text-[#656C64]">Podcast & YouTube</span>
             </button>
             <button
               onClick={() => handleNavClick('three-houses')}
@@ -330,7 +293,7 @@ export default function SanctuaryHeader({
               onClick={() => handleNavClick('founder')}
               className="text-left font-medium text-[#131914] py-2 border-b border-[#E8E5DD]"
             >
-              Meet Telu'an Veyar
+              About Telu'an
             </button>
             <button
               onClick={() => handleNavClick('faq')}
@@ -347,7 +310,7 @@ export default function SanctuaryHeader({
                 }}
                 className="w-full py-3 rounded-full bg-[#131914] text-white font-medium text-center text-xs tracking-wide"
               >
-                Book Free Soul Connection Call
+                Book a Session
               </button>
             </div>
           </div>
